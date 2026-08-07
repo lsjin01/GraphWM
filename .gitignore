@@ -1,0 +1,53 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Editors and local OS state
+.idea/
+.vscode/
+*~
+
+# Generated experiment artifacts (large and machine-specific)
+checkpoints/
+outputs/
+graph_cache/
+runtime/
+.cache/
+
+# Generated visualizations; keep source scripts and documentation.
+viz/**/*.mp4
+viz/**/*.gif
+viz/**/*.png
+viz/**/*.json
+viz/**/*.jsonl
+viz/**/*.npz
+viz/**/*.pt
+viz/**/*.pth
+viz/**/*.ckpt
+viz/**/*.log
+viz/
+# External implementations are restored from the pinned dependency manifest.
+third_party/*
+!third_party/README.md
+!third_party/THIRD_PARTY.lock
+
+# Local datasets must never enter Git.
+datasets/
+data/
+*.hdf5
+*.h5
+*.mp4
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.tar
+*.tar.gz
+*.zip

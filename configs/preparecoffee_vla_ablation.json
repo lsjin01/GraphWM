@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "task": "PrepareCoffee",
+  "split_manifest": "outputs/experiments/preparecoffee/split_manifest.json",
+  "fixed_controls": {
+    "vla_backbone": "same checkpoint and architecture for every condition",
+    "image_cameras": [
+      "robot0_agentview_left",
+      "robot0_agentview_right",
+      "robot0_eye_in_hand"
+    ],
+    "instruction": true,
+    "action_horizon": 1,
+    "optimizer_schedule": "identical",
+    "parameter_budget_policy": "report total and trainable parameters for every condition",
+    "seeds": [17, 31, 47]
+  },
+  "conditions": [
+    {
+      "id": "vla_rgb",
+      "graph_input": "none",
+      "world_model": false,
+      "purpose": "VLA baseline"
+    },
+    {
+      "id": "vla_gt_graph",
+      "graph_input": "simulator_teacher",
+      "world_model": false,
+      "purpose": "oracle upper bound for graph utility"
+    },
+    {
+      "id": "vla_observed_graph",
+      "graph_input": "open_vocabulary_observation",
+      "world_model": false,
+      "purpose": "deployable graph utility"
+    },
+    {
+      "id": "vla_graph_world_model",
+      "graph_input": "open_vocabulary_observation",
+      "world_model": true,
+      "purpose": "utility of action-conditioned future graph prediction"
+    }
+  ],
+  "primary_metrics": [
+    "task_success_rate",
+    "bootstrap_95ci",
+    "subtask_success_rate"
+  ],
+  "secondary_metrics": [
+    "action_l1",
+    "graph_transition_f1",
+    "task_transition_accuracy",
+    "time_to_success"
+  ],
+  "reporting": {
+    "selection_metric": "validation/task_success_rate",
+    "final_test_evaluations_per_seed": 1,
+    "paired_episode_bootstrap": true,
+    "minimum_sim_rollouts_per_condition_seed": 50
+  }
+}

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graph-world-model"
+version = "0.1.0"
+description = "Action-conditioned sparse scene-task graph world model for RoboCasa365."
+requires-python = ">=3.10"
+dependencies = ["numpy", "torch", "pyyaml", "tqdm"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+graph-world-model = "graph_world_model.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+

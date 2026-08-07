@@ -1,0 +1,28 @@
+seed: 0
+device: cuda
+
+data:
+  root: null  # Set with ROBOCASA_DATA_ROOT or a CLI override.
+  feature_stride: 5
+  max_episodes: null
+
+model:
+  node_dim: 32
+  edge_dim: 6
+  action_dim: 12
+  hidden_dim: 128
+  num_node_types: 4
+  message_passing_steps: 3
+  context_topk: 3
+
+loss:
+  node_delta_weight: 1.0
+  edge_weight: 1.0
+  affected_weight: 0.5
+  unchanged_weight: 0.1
+
+train:
+  batch_size: 64
+  epochs: 20
+  learning_rate: 0.0003
+  num_workers: 4

@@ -1,0 +1,84 @@
+{
+  "format": "graph_world_model.graph_gt_annotation.v1",
+  "episode": 3014,
+  "provenance": {
+    "source": "RoboCasa task semantics",
+    "use": "evaluation_only",
+    "simulator_identity_used_by_perception": false
+  },
+  "required_observed_concepts": [
+    "cup",
+    "cabinet",
+    "coffee machine",
+    "dispenser",
+    "button"
+  ],
+  "required_parent_relations": [
+    {"parent": "coffee machine", "part": "dispenser"},
+    {"parent": "coffee machine", "part": "button"}
+  ],
+  "required_task_groundings": [
+    {"task_id": "task/primitive/align_mug", "concept": "dispenser"},
+    {"task_id": "task/primitive/press_button", "concept": "button"}
+  ],
+  "terminal_success": {
+    "first_reward_frame": 729,
+    "done_frame": 744
+  },
+  "compact_gt_task_path": [
+    {
+      "id": "task/primitive/locate_mug",
+      "label": "locate mug",
+      "phase": "acquire_mug",
+      "atomic": "setup_mug",
+      "start": 0,
+      "end": 20,
+      "concepts": ["mug"]
+    },
+    {
+      "id": "task/primitive/reach_and_grasp_mug",
+      "label": "reach and grasp mug",
+      "phase": "acquire_mug",
+      "atomic": "setup_mug",
+      "start": 21,
+      "end": 458,
+      "concepts": ["mug"]
+    },
+    {
+      "id": "task/primitive/transport_mug",
+      "label": "transport mug to coffee machine",
+      "phase": "position_mug",
+      "atomic": "setup_mug",
+      "start": 459,
+      "end": 600,
+      "concepts": ["mug", "coffee_machine"]
+    },
+    {
+      "id": "task/primitive/align_and_release_mug",
+      "label": "align and release mug under dispenser",
+      "phase": "position_mug",
+      "atomic": "setup_mug",
+      "start": 601,
+      "end": 680,
+      "concepts": ["mug", "dispenser"]
+    },
+    {
+      "id": "task/primitive/locate_start_button",
+      "label": "locate start button",
+      "phase": "activate_machine",
+      "atomic": "start_machine",
+      "start": 681,
+      "end": 700,
+      "concepts": ["button"]
+    },
+    {
+      "id": "task/primitive/reach_and_press_button",
+      "label": "reach and press start button",
+      "phase": "activate_machine",
+      "atomic": "start_machine",
+      "start": 701,
+      "end": 728,
+      "concepts": ["button"]
+    }
+  ]
+}

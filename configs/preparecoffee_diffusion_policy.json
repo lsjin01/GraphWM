@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "task": "PrepareCoffee",
+  "policy": {
+    "family": "Diffusion Transformer",
+    "vision_backbone": "ResNet-18",
+    "transformer_layers": 12,
+    "embedding_dim": 512,
+    "condition_layers": 4,
+    "observation_steps": 2,
+    "action_horizon": 8,
+    "training_horizon": 10,
+    "scene_nodes": 8,
+    "scene_node_dim": 32,
+    "task_nodes": 24,
+    "task_node_dim": 384
+    ,
+    "verified_parameter_scale": {
+      "diffusion_transformer": 63575050,
+      "graph_conditioner": 1954562,
+      "note": "vision encoder parameters are additional; all four conditions instantiate the same modules"
+    }
+  },
+  "data": {
+    "demonstrations": 514,
+    "frames": 279534,
+    "graph_cache": "outputs/diffusion_graph_cache/PrepareCoffee",
+    "task_graph": "${ROBOCASA_DATA_ROOT}/step_labels",
+    "independent_rollout_seeds": {
+      "start": 900000,
+      "count_per_condition": 50
+    },
+    "test_object_instance_split": "test",
+    "test_layouts": [9, 10]
+  },
+  "conditions": {
+    "rgb_zero_graph": {
+      "mode": "zero",
+      "use_world_model": false
+    },
+    "shuffled_graph": {
+      "mode": "shuffle_nodes",
+      "use_world_model": false
+    },
+    "gt_graph": {
+      "mode": "plan",
+      "use_world_model": false
+    },
+    "gt_graph_world_model": {
+      "mode": "plan",
+      "use_world_model": true
+    }
+  },
+  "primary_metrics": [
+    "task_success_rate",
+    "paired_bootstrap_95ci",
+    "mcnemar_p_value"
+  ],
+  "secondary_metrics": [
+    "subgoal_success_rate",
+    "time_to_success",
+    "graph_transition_f1",
+    "recovery_success_rate"
+  ]
+}

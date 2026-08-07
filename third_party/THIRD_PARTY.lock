@@ -1,0 +1,8 @@
+# name | repository | revision
+# Revisions are resolved from the currently validated local checkouts.
+Isaac-GR00T | https://github.com/robocasa-benchmark/Isaac-GR00T.git | 9d7d7a9eb7ad30bd8ce30448d9ab53a918b45b10
+diffusion_policy | https://github.com/robocasa-benchmark/diffusion_policy.git | 41212698b6f481ed92a55f0d5f1778ec56bea417
+openpi-robocasa | https://github.com/robocasa-benchmark/openpi.git | ca4c6d710db75e276bc7c866a57bd7e4aee5b6e8
+
+# diffusion_policy experiment changes are versioned in
+# patches/diffusion_policy.patch and patches/diffusion_policy_overlay/.

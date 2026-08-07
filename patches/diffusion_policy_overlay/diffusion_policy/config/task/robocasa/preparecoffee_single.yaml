@@ -1,0 +1,17 @@
+defaults:
+  - /task/robocasa/target_composite_seen@_here_
+  - _self_
+
+name: preparecoffee_single
+
+dataset:
+  dataset_soup: null
+  dataset_paths:
+    - v1.0/target/composite/PrepareCoffee/20250812/lerobot
+
+env_runner:
+  n_test: 50
+  test_start_seed: 910000
+  env_kwargs:
+    obj_instance_split: test
+    layout_and_style_ids: [[9, 9], [10, 10]]

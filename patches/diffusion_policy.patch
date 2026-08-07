@@ -1,0 +1,1114 @@
+diff --git a/diffusion_policy/common/json_logger.py b/diffusion_policy/common/json_logger.py
+index ee9fb4a..994f224 100644
+--- a/diffusion_policy/common/json_logger.py
++++ b/diffusion_policy/common/json_logger.py
+@@ -50,42 +50,29 @@ class JsonLogger:
+         self.last_log = None
+     
+     def start(self):
+-        # use line buffering
++        # Recover cleanly from an interrupted write or a trailing blank line.
++        # Log files are small enough that a single pass is preferable to the
++        # fragile backwards-seek implementation previously used here.
+         try:
+-            self.file = file = open(self.path, 'r+', buffering=1)
++            file = open(self.path, 'r+', buffering=1)
+         except FileNotFoundError:
+-            self.file = file = open(self.path, 'w+', buffering=1)
+-
+-        # Move the pointer (similar to a cursor in a text editor) to the end of the file
+-        pos = file.seek(0, os.SEEK_END)
+-
+-        # Read each character in the file one at a time from the last
+-        # character going backwards, searching for a newline character
+-        # If we find a new line, exit the search
+-        while pos > 0 and file.read(1) != "\n":
+-            pos -= 1
+-            file.seek(pos, os.SEEK_SET)
+-        # now the file pointer is at one past the last '\n'
+-        # and pos is at the last '\n'.
+-        last_line_end = file.tell()
+-        
+-        # find the start of second last line
+-        pos = max(0, pos-1)
+-        file.seek(pos, os.SEEK_SET)
+-        while pos > 0 and file.read(1) != "\n":
+-            pos -= 1
+-            file.seek(pos, os.SEEK_SET)
+-        # now the file pointer is at one past the second last '\n'
+-        last_line_start = file.tell()
+-
+-        if last_line_start < last_line_end:
+-            # has last line of json
+-            last_line = file.readline()
+-            self.last_log = json.loads(last_line)
+-        
+-        # remove the last incomplete line
+-        file.seek(last_line_end)
++            file = open(self.path, 'w+', buffering=1)
++        valid_end = 0
++        file.seek(0)
++        while True:
++            line_start = file.tell()
++            line = file.readline()
++            if not line:
++                break
++            try:
++                parsed = json.loads(line)
++            except json.JSONDecodeError:
++                continue
++            self.last_log = parsed
++            valid_end = file.tell()
++        file.seek(valid_end)
+         file.truncate()
++        self.file = file
+     
+     def stop(self):
+         self.file.close()
+diff --git a/diffusion_policy/dataset/lerobot_dataset.py b/diffusion_policy/dataset/lerobot_dataset.py
+index d690887..f8c347d 100644
+--- a/diffusion_policy/dataset/lerobot_dataset.py
++++ b/diffusion_policy/dataset/lerobot_dataset.py
+@@ -133,6 +133,97 @@ class LerobotDataset(LeRobotSingleDataset, BaseImageDataset):
+         self.action_info = self.shape_meta['action']
+         self.lerobot_action_keys = self.action_info['lerobot_keys']
+         self.action_size = self.action_info['shape'][0]
++        self.graph_cache_root = os.environ.get("ROBOCASA_GRAPH_CACHE_ROOT")
++        self.graph_frame_index_root = os.environ.get("ROBOCASA_GRAPH_FRAME_INDEX_ROOT")
++        # Multi-task caches are stored as ROOT/<TaskName>/episode_*.npz while
++        # legacy single-task runs point ROOT directly at one task directory.
++        # Resolve the task from .../<atomic|composite>/<Task>/<date>/lerobot.
++        self.graph_task_name = (
++            dataset_path.parent.parent.name
++            if dataset_path.name == "lerobot" and len(dataset_path.parents) >= 3
++            else dataset_path.name
++        )
++        self._graph_cache = OrderedDict()
++
++    def _graph_root_for_dataset(self, root):
++        if not root:
++            return None
++        root = pathlib.Path(root)
++        task_root = root / self.graph_task_name
++        return task_root if task_root.is_dir() else root
++
++    def _get_graph_sample(self, trajectory_id: int, base_index: int):
++        if not self.graph_cache_root:
++            return None
++        graph_root = self._graph_root_for_dataset(self.graph_cache_root)
++        index_root = self._graph_root_for_dataset(self.graph_frame_index_root)
++        if index_root is None:
++            raise RuntimeError("ROBOCASA_GRAPH_FRAME_INDEX_ROOT is required with graph cache")
++        episode = int(trajectory_id)
++        if episode not in self._graph_cache:
++            graph_path = graph_root / f"episode_{episode:06d}.npz"
++            index_path = index_root / f"episode_{episode:06d}.npz"
++            with np.load(graph_path, allow_pickle=False) as source:
++                graph = {key: source[key] for key in source.files}
++            with np.load(index_path, allow_pickle=False) as source:
++                graph["frame_stage"] = source["stage"]
++            self._graph_cache[episode] = graph
++            while len(self._graph_cache) > 4:
++                self._graph_cache.popitem(last=False)
++        self._graph_cache.move_to_end(episode)
++        graph = self._graph_cache[episode]
++        frame = min(int(base_index), len(graph["frame_stage"]) - 1)
++        stage = int(graph["frame_stage"][frame])
++        task_nodes = np.concatenate(
++            (graph["task_static_nodes"], graph["task_status"][stage]), axis=-1)
++        return {
++            "scene_nodes": torch.from_numpy(graph["scene_nodes"][stage].astype(np.float32)),
++            "scene_adj": torch.from_numpy(graph["scene_adj"][stage].astype(np.bool_)),
++            "scene_mask": torch.from_numpy(graph["scene_mask"].astype(np.bool_)),
++            "scene_types": torch.from_numpy(graph["scene_types"].astype(np.int64)),
++            "task_nodes": torch.from_numpy(task_nodes.astype(np.float32)),
++            "task_adj": torch.from_numpy(graph["task_adj"].astype(np.bool_)),
++            "task_mask": torch.from_numpy(graph["task_mask"].astype(np.bool_)),
++            "task_types": torch.from_numpy(graph["task_types"].astype(np.int64)),
++            "grounding": torch.from_numpy(graph["grounding"][stage].astype(np.bool_)),
++            "wm_observation_tokens": torch.from_numpy(
++                graph["observation_tokens"][stage].astype(np.float32)),
++            "wm_instruction_tokens": torch.from_numpy(
++                graph["instruction_tokens"].astype(np.float32)),
++        }
++
++    def get_video(self, trajectory_id: int, key: str, base_index: int) -> np.ndarray:
++        """Read RGB frames from the optional exact decoded-frame cache.
++
++        The cache mirrors the dataset's ``videos/`` tree and stores one uint8
++        ``.npy`` array per MP4. Falling back to the upstream implementation
++        keeps this class usable when a cache entry is absent.
++        """
++        cache_root = os.environ.get("LEROBOT_DECODED_CACHE_ROOT")
++        if not cache_root:
++            return super().get_video(trajectory_id, key, base_index)
++
++        step_indices = self.delta_indices[key] + base_index
++        trajectory_index = self.get_trajectory_index(trajectory_id)
++        step_indices = np.maximum(step_indices, 0)
++        step_indices = np.minimum(
++            step_indices, self.trajectory_lengths[trajectory_index] - 1)
++        video_key = key.replace("video.", "")
++        video_path = self.get_video_path(trajectory_id, video_key)
++        try:
++            relative = video_path.relative_to(self.dataset_path)
++        except ValueError:
++            return super().get_video(trajectory_id, key, base_index)
++        # Human300 uses one shared cache root with per-task subdirectories.
++        # Keep the legacy single-task layout as a fallback.
++        cache_root = pathlib.Path(cache_root)
++        task_cache = cache_root / self.graph_task_name
++        cache_base = task_cache if task_cache.is_dir() else cache_root
++        cache_path = cache_base / relative.with_suffix(".npy")
++        if not cache_path.is_file():
++            return super().get_video(trajectory_id, key, base_index)
++        frames = np.load(cache_path, mmap_mode="r", allow_pickle=False)
++        return np.asarray(frames[step_indices])
+     
+     def _get_lang_embeddings(self):
+         episode_path = self.dataset_path / LE_ROBOT_EPISODE_FILENAME
+@@ -203,6 +294,10 @@ class LerobotDataset(LeRobotSingleDataset, BaseImageDataset):
+             'obs': dict_apply(obs_dict, torch.from_numpy),
+             'action': torch.from_numpy(action_concat.astype(np.float32))
+         }
++        trajectory_id, base_index = self.all_steps[idx]
++        graph_sample = self._get_graph_sample(trajectory_id, base_index)
++        if graph_sample is not None:
++            torch_data["graph"] = graph_sample
+ 
+         return torch_data
+     
+@@ -439,4 +534,3 @@ class LerobotCotrainingDataset(LeRobotMixtureDataset, BaseImageDataset):
+         for key in self.rgb_keys:
+             normalizer[key] = get_image_range_normalizer()
+         return normalizer
+-
+diff --git a/diffusion_policy/env/robomimic/robomimic_image_wrapper.py b/diffusion_policy/env/robomimic/robomimic_image_wrapper.py
+index a188907..4d3169a 100644
+--- a/diffusion_policy/env/robomimic/robomimic_image_wrapper.py
++++ b/diffusion_policy/env/robomimic/robomimic_image_wrapper.py
+@@ -9,6 +9,25 @@ from robomimic.macros import LANG_EMB_KEY
+ from robomimic.utils.lang_utils import LangEncoder
+ from robomimic.utils.obs_utils import process_frame
+ from robocasa.utils.env_utils import convert_action
++import robocasa.utils.object_utils as OU
++
++
++GRAPH_FIELDS = {
++    "scene_nodes": ((32, 521), np.float32),
++    "scene_adj": ((32, 32), np.bool_),
++    "scene_mask": ((32,), np.bool_),
++    "scene_types": ((32,), np.int64),
++    "task_nodes": ((32, 517), np.float32),
++    "task_adj": ((32, 32), np.bool_),
++    "task_mask": ((32,), np.bool_),
++    "task_types": ((32,), np.int64),
++    "grounding": ((32, 32), np.bool_),
++    "wm_observation_tokens": ((4, 512), np.float32),
++    "wm_instruction_tokens": ((1, 512), np.float32),
++    # Explicit current execution phase. This is diagnostic metadata and is
++    # intentionally ignored by the trained graph encoder.
++    "graph_stage": ((4,), np.float32),
++}
+ 
+ 
+ class RobomimicImageWrapper(gym.Env):
+@@ -17,6 +36,8 @@ class RobomimicImageWrapper(gym.Env):
+         shape_meta: dict,
+         init_state: Optional[np.ndarray]=None,
+         render_obs_key='agentview_image',
++        online_graph=False,
++        graph_template=None,
+         ):
+ 
+         self.env = env
+@@ -30,6 +51,12 @@ class RobomimicImageWrapper(gym.Env):
+         self.lang = None
+         self.lang_emb = None
+         self.lang_encoder = LangEncoder('cpu')
++        self.online_graph = bool(online_graph)
++        self.graph_template_path = graph_template
++        self._graph_template = None
++        self._graph_stage = 0
++        self._stage_candidate = 0
++        self._stage_streak = 0
+         
+         # setup spaces
+         action_shape = shape_meta['action']['shape']
+@@ -70,8 +97,122 @@ class RobomimicImageWrapper(gym.Env):
+                 dtype=np.float32
+             )
+             observation_space[key] = this_space
++        if self.online_graph:
++            if not self.graph_template_path:
++                raise ValueError("online graph evaluation requires graph_template")
++            with np.load(self.graph_template_path, allow_pickle=False) as source:
++                self._graph_template = {key: source[key].copy() for key in source.files}
++            for key, (shape, dtype) in GRAPH_FIELDS.items():
++                integer_high = 4 if key.endswith("types") else 1
++                observation_space[f"gwm_{key}"] = spaces.Box(
++                    low=-np.inf if np.issubdtype(dtype, np.floating) else 0,
++                    high=np.inf if np.issubdtype(dtype, np.floating) else integer_high,
++                    shape=shape, dtype=dtype)
+         self.observation_space = observation_space
+ 
++    def _task_env(self):
++        env = self.env
++        for _ in range(12):
++            if hasattr(env, "sim") and hasattr(env, "objects") and hasattr(env, "_check_success"):
++                return env
++            nxt = getattr(env, "env", None)
++            if nxt is None or nxt is env:
++                break
++            env = nxt
++        raise RuntimeError("could not reach RoboCasa task environment")
++
++    @staticmethod
++    def _contact(env, left, right):
++        for index in range(env.sim.data.ncon):
++            contact = env.sim.data.contact[index]
++            a = (env.sim.model.geom_id2name(contact.geom1) or "").lower()
++            b = (env.sim.model.geom_id2name(contact.geom2) or "").lower()
++            if (left in a and right in b) or (right in a and left in b):
++                return True
++        return False
++
++    def _kettle_stage(self):
++        env = self._task_env()
++        holding = bool(OU.check_obj_grasped(env, "obj"))
++        on_stove = bool(OU.check_obj_fixture_contact(env, "obj", env.stove))
++        burner_on = any(
++            env.stove.is_burner_on(env=env, burner_loc=location)
++            for location in env.stove.get_knobs_state(env=env)
++        )
++        # Stages match the cached task graph: pick -> place -> turn on -> done.
++        # Once the kettle reaches the stove, the active task is turning on the
++        # burner regardless of whether the burner has already switched on.
++        # Contact with the burner while the kettle is still in the gripper is
++        # not a completed placement. Keep "Place on burner" active until release.
++        observed = 3 if bool(env._check_success()) else (1 if holding else (2 if on_stove else 0))
++        return self._commit_observed_stage(observed)
++
++    def _prepare_coffee_stage(self):
++        env = self._task_env()
++        holding = bool(OU.check_obj_grasped(env, "obj"))
++        under_dispenser = bool(
++            env.coffee_machine.check_receptacle_placement_for_pouring(env, "obj")
++        )
++        machine_on = bool(env.coffee_machine._turned_on)
++        # Merely passing under the dispenser while grasped does not complete
++        # mug placement. Release is required before activating "Press start".
++        observed = (
++            3 if bool(env._check_success()) or machine_on
++            else (1 if holding else (2 if under_dispenser else 0))
++        )
++        return self._commit_observed_stage(observed)
++
++    def _commit_observed_stage(self, observed):
++        """Advance only after two consecutive observations of a completed phase."""
++        observed = int(observed)
++        if observed <= self._graph_stage:
++            self._stage_candidate = self._graph_stage
++            self._stage_streak = 0
++            return self._graph_stage
++        if observed != self._stage_candidate:
++            self._stage_candidate = observed
++            self._stage_streak = 1
++        else:
++            self._stage_streak += 1
++        if self._stage_streak >= 2:
++            self._graph_stage = observed
++            self._stage_candidate = observed
++            self._stage_streak = 0
++        return self._graph_stage
++
++    def _task_stage(self):
++        env = self._task_env()
++        if hasattr(env, "coffee_machine") and hasattr(env, "cab"):
++            return self._prepare_coffee_stage()
++        if hasattr(env, "stove"):
++            return self._kettle_stage()
++        raise RuntimeError(
++            f"online graph stage extraction is unsupported for {type(env).__name__}"
++        )
++
++    def _runtime_graph(self):
++        stage = min(self._task_stage(), self._graph_template["scene_nodes"].shape[0] - 1)
++        source = self._graph_template
++        task_nodes = np.concatenate(
++            (source["task_static_nodes"], source["task_status"][stage]), axis=-1)
++        stage_one_hot = np.zeros(4, dtype=np.float32)
++        stage_one_hot[stage] = 1.0
++        return {
++            "scene_nodes": source["scene_nodes"][stage].astype(np.float32),
++            "scene_adj": source["scene_adj"][stage].astype(np.bool_),
++            "scene_mask": source["scene_mask"].astype(np.bool_),
++            "scene_types": source["scene_types"].astype(np.int64),
++            "task_nodes": task_nodes.astype(np.float32),
++            "task_adj": source["task_adj"].astype(np.bool_),
++            "task_mask": source["task_mask"].astype(np.bool_),
++            "task_types": source["task_types"].astype(np.int64),
++            "grounding": source["grounding"][stage].astype(np.bool_),
++            # Replaced on-device from the live camera views by the future policy.
++            "wm_observation_tokens": source["observation_tokens"][stage].astype(np.float32),
++            "wm_instruction_tokens": source["instruction_tokens"].astype(np.float32),
++            "graph_stage": stage_one_hot,
++        }
++
+     def process_obs(self, raw_obs):
+         """
+         Remaps keys from raw observation to keys expected by diffusion policy
+@@ -100,8 +241,11 @@ class RobomimicImageWrapper(gym.Env):
+         self.render_cache = raw_obs[self.render_obs_key]
+ 
+         obs = dict()
+-        for key in self.observation_space.keys():
++        for key in self.shape_meta['obs'].keys():
+             obs[key] = raw_obs[key]
++        if self.online_graph:
++            for key, value in self._runtime_graph().items():
++                obs[f"gwm_{key}"] = value
+         return obs
+ 
+     def seed(self, seed=None):
+@@ -134,7 +278,14 @@ class RobomimicImageWrapper(gym.Env):
+         # else:
+         #     # random reset
+         #     raw_obs = self.env.reset()
+-        raw_obs, info = self.env.reset()
++        if self._seed is not None:
++            raw_obs, info = self.env.reset(seed=int(self._seed))
++            self._seed = None
++        else:
++            raw_obs, info = self.env.reset()
++        self._graph_stage = 0
++        self._stage_candidate = 0
++        self._stage_streak = 0
+         self.lang = raw_obs["annotation.human.task_description"]
+         self.lang_emb = self.lang_encoder.get_lang_emb(self.lang).numpy()
+ 
+diff --git a/diffusion_policy/env_runner/robomimic_image_runner.py b/diffusion_policy/env_runner/robomimic_image_runner.py
+index f180942..d8fe271 100644
+--- a/diffusion_policy/env_runner/robomimic_image_runner.py
++++ b/diffusion_policy/env_runner/robomimic_image_runner.py
+@@ -37,11 +37,12 @@ os.environ["MKL_NUM_THREADS"] = "1"
+ os.environ["NUMEXPR_NUM_THREADS"] = "1"
+ 
+ 
+-def create_env(split, env_name, seed=None):
++def create_env(split, env_name, seed=None, **kwargs):
+     env = gym.make(
+         f"robocasa/{env_name}",
+         split=split,
+-        seed=seed
++        seed=seed,
++        **kwargs,
+     )
+     return env
+ 
+@@ -69,6 +70,8 @@ class RobomimicImageRunner(BaseImageRunner):
+             crf=22,
+             past_action=False,
+             abs_action=False,
++            online_graph=False,
++            graph_template=None,
+             tqdm_interval_sec=5.0,
+             n_envs=None,
+             env_kwargs=None
+@@ -85,19 +88,26 @@ class RobomimicImageRunner(BaseImageRunner):
+         # disable object state observation
+         self.env_kwargs = OmegaConf.to_container(env_kwargs) if env_kwargs is not None else {}
+         env_name = self.env_kwargs["env_name"]
++        self.online_graph = bool(online_graph)
++        self.graph_template = graph_template
+ 
+         rotation_transformer = None
+         if abs_action:
+             rotation_transformer = RotationTransformer('axis_angle', 'rotation_6d')
+ 
+         def env_fn(env_i):
++            env_config = dict(self.env_kwargs)
++            env_config.pop("env_name", None)
++            split = env_config.pop("split", None)
++            seed = env_config.pop("seed", None)
+             # set seed for env appropriately
+-            if "seed" in self.env_kwargs:
+-                self.env_kwargs["seed"] += env_i
++            if seed is not None:
++                seed += env_i
+             robocasa_env = create_env(
+-                split=self.env_kwargs["split"], 
++                split=split,
+                 env_name=self.env_kwargs["env_name"],
+-                seed=self.env_kwargs.get("seed", None)
++                seed=seed,
++                **env_config,
+             )
+             # Robosuite's hard reset causes excessive memory consumption.
+             # Disabled to run more envs.
+@@ -109,6 +119,8 @@ class RobomimicImageRunner(BaseImageRunner):
+                         env=robocasa_env,
+                         shape_meta=shape_meta,
+                         init_state=None,
++                        online_graph=self.online_graph,
++                        graph_template=self.graph_template,
+                         render_obs_key=render_obs_key
+                     ),
+                     video_recoder=VideoRecorder.create_h264(
+@@ -132,10 +144,15 @@ class RobomimicImageRunner(BaseImageRunner):
+         # a separate env_fn that does not create OpenGL context (enable_render=False)
+         # is needed to initialize spaces.
+         def dummy_env_fn():
++            env_config = dict(self.env_kwargs)
++            env_config.pop("env_name", None)
++            split = env_config.pop("split", None)
++            seed = env_config.pop("seed", None)
+             robocasa_env = create_env(
+-                split=self.env_kwargs["split"], 
++                split=split,
+                 env_name=env_name,
+-                seed=self.env_kwargs.get("seed", None)
++                seed=seed,
++                **env_config,
+             )
+             return MultiStepWrapper(
+                 VideoRecordingWrapper(
+@@ -143,6 +160,8 @@ class RobomimicImageRunner(BaseImageRunner):
+                         env=robocasa_env,
+                         shape_meta=shape_meta,
+                         init_state=None,
++                        online_graph=self.online_graph,
++                        graph_template=self.graph_template,
+                         render_obs_key=render_obs_key
+                     ),
+                     video_recoder=VideoRecorder.create_h264(
+@@ -190,7 +209,7 @@ class RobomimicImageRunner(BaseImageRunner):
+                 # switch to seed reset
+                 assert isinstance(env.env.env, RobomimicImageWrapper)
+                 env.env.env.init_state = None
+-                # env.seed(seed)
++                env.env.env.seed(seed)
+ 
+             env_seeds.append(seed)
+             env_prefixs.append('test/')
+@@ -230,6 +249,14 @@ class RobomimicImageRunner(BaseImageRunner):
+         # allocate data
+         all_video_paths = [None] * n_inits
+         all_rewards = [None] * n_inits
++        trace_rollout_obs = os.environ.get("GWM_TRACE_ROLLOUT_OBS", "0") == "1"
++        traced_rollout_obs = False
++        viz_trace = os.environ.get("GWM_VIZ_TRACE", "0") == "1"
++        viz_camera_keys = (
++            "robot0_agentview_left_image",
++            "robot0_agentview_right_image",
++            "robot0_eye_in_hand_image",
++        )
+ 
+         for chunk_idx in range(n_chunks):
+             start = chunk_idx * n_envs
+@@ -258,6 +285,7 @@ class RobomimicImageRunner(BaseImageRunner):
+                 leave=False, mininterval=self.tqdm_interval_sec)
+             
+             done = False
++            viz_records = [] if viz_trace else None
+             while not done:
+                 # create obs dict
+                 np_obs_dict = dict(obs)
+@@ -270,10 +298,46 @@ class RobomimicImageRunner(BaseImageRunner):
+                 obs_dict = dict_apply(np_obs_dict, 
+                     lambda x: torch.from_numpy(x).to(
+                         device=device))
++                graph_keys = [key for key in obs_dict if key.startswith("gwm_")]
++                if graph_keys:
++                    obs_dict["graph"] = {
++                        # MultiStepWrapper adds an observation-time dimension;
++                        # graph policies were trained on the latest graph only.
++                        key[4:]: obs_dict.pop(key)[:, -1] for key in graph_keys
++                    }
++
++                if trace_rollout_obs and not traced_rollout_obs:
++                    print("GWM_ROLLOUT_OBS_KEYS=" + ",".join(sorted(obs_dict.keys())))
++                    print("GWM_ROLLOUT_HAS_GRAPH=" + str("graph" in obs_dict))
++                    traced_rollout_obs = True
++
++                if viz_trace:
++                    record = {}
++                    for key in viz_camera_keys:
++                        if key not in np_obs_dict:
++                            continue
++                        image = np_obs_dict[key][0, -1]
++                        if image.ndim == 3 and image.shape[0] in (1, 3, 4):
++                            image = np.moveaxis(image, 0, -1)
++                        if np.issubdtype(image.dtype, np.floating):
++                            image = np.clip(image * 255.0, 0, 255).astype(np.uint8)
++                        record[key] = image
++                    for key, value in np_obs_dict.items():
++                        if key.startswith("gwm_"):
++                            record[key] = value[0, -1].copy()
++                    viz_records.append(record)
+ 
+                 # run policy
+                 with torch.no_grad():
+                     action_dict = policy.predict_action(obs_dict)
++                if viz_trace and hasattr(policy, "_viz_future_graph"):
++                    for key, value in policy._viz_future_graph.items():
++                        viz_records[-1][f"future_{key}"] = value[0].copy()
++                if viz_trace and hasattr(policy, "_viz_graph_tokens"):
++                    # Captured after predict_action so this is the exact graph
++                    # token tensor used by this decision's diffusion forward.
++                    viz_records[-1]["graph_tokens"] = (
++                        policy._viz_graph_tokens[0].copy())
+ 
+                 # device_transfer
+                 np_action_dict = dict_apply(action_dict,
+@@ -310,6 +374,19 @@ class RobomimicImageRunner(BaseImageRunner):
+             # collect data for this round
+             all_video_paths[this_global_slice] = env.render()[this_local_slice]
+             all_rewards[this_global_slice] = env.call('get_attr', 'reward')[this_local_slice]
++            if viz_trace and this_n_active_envs == 1:
++                trace_dir = pathlib.Path(self.output_dir) / "traces"
++                trace_dir.mkdir(parents=True, exist_ok=True)
++                seed = self.env_seeds[start]
++                payload = {
++                    key: np.stack([frame[key] for frame in viz_records])
++                    for key in viz_records[0]
++                }
++                payload["success"] = np.asarray(
++                    [float(np.max(all_rewards[start]) > 0)], dtype=np.float32
++                )
++                payload["seed"] = np.asarray([seed], dtype=np.int64)
++                np.savez_compressed(trace_dir / f"seed_{seed}.npz", **payload)
+         # clear out video buffer
+         _ = env.reset()
+         
+@@ -373,6 +450,7 @@ class RobomimicImageRunner(BaseImageRunner):
+ 
+     def close(self):
+         if not isinstance(self.env, SyncVectorEnv):
++            self.env.close()
+             return
+         
+         # only for SyncVectorEnv
+diff --git a/diffusion_policy/gym_util/async_vector_env.py b/diffusion_policy/gym_util/async_vector_env.py
+index 8f7835c..e19ed80 100644
+--- a/diffusion_policy/gym_util/async_vector_env.py
++++ b/diffusion_policy/gym_util/async_vector_env.py
+@@ -119,7 +119,7 @@ class AsyncVectorEnv(VectorEnv):
+                     self.single_observation_space, n=self.num_envs, ctx=ctx
+                 )
+                 self.observations = read_from_shared_memory(
+-                    _obs_buffer, self.single_observation_space, n=self.num_envs
++                    self.single_observation_space, _obs_buffer, n=self.num_envs
+                 )
+             except CustomSpaceError:
+                 raise ValueError(
+@@ -186,7 +186,9 @@ class AsyncVectorEnv(VectorEnv):
+         _, successes = zip(*[pipe.recv() for pipe in self.parent_pipes])
+         self._raise_if_errors(successes)
+ 
+-    def reset_async(self):
++    def reset_async(self, seed=None, options=None):
++        # Gym>=0.26 forwards seed/options through VectorEnv.reset. RoboCasa
++        # environments are already deterministically configured at creation.
+         self._assert_is_running()
+         if self._state != AsyncState.DEFAULT:
+             raise AlreadyPendingCallError(
+@@ -199,7 +201,7 @@ class AsyncVectorEnv(VectorEnv):
+             pipe.send(("reset", None))
+         self._state = AsyncState.WAITING_RESET
+ 
+-    def reset_wait(self, timeout=None):
++    def reset_wait(self, timeout=None, seed=None, options=None):
+         """
+         Parameters
+         ----------
+@@ -623,7 +625,7 @@ def _worker_shared_memory(index, env_fn, pipe, parent_pipe, shared_memory, error
+             if command == "reset":
+                 observation = env.reset()
+                 write_to_shared_memory(
+-                    index, observation, shared_memory, observation_space
++                    observation_space, index, observation, shared_memory
+                 )
+                 pipe.send((None, True))
+             elif command == "step":
+@@ -631,7 +633,7 @@ def _worker_shared_memory(index, env_fn, pipe, parent_pipe, shared_memory, error
+                 # if done:
+                 #     observation = env.reset()
+                 write_to_shared_memory(
+-                    index, observation, shared_memory, observation_space
++                    observation_space, index, observation, shared_memory
+                 )
+                 pipe.send(((None, reward, done, info), True))
+             elif command == "seed":
+@@ -668,4 +670,4 @@ def _worker_shared_memory(index, env_fn, pipe, parent_pipe, shared_memory, error
+         error_queue.put((index,) + sys.exc_info()[:2])
+         pipe.send((None, False))
+     finally:
+-        env.close()
+\ No newline at end of file
++        env.close()
+diff --git a/diffusion_policy/model/common/lr_scheduler.py b/diffusion_policy/model/common/lr_scheduler.py
+index f4c0533..b42a472 100644
+--- a/diffusion_policy/model/common/lr_scheduler.py
++++ b/diffusion_policy/model/common/lr_scheduler.py
+@@ -1,7 +1,7 @@
+-from diffusers.optimization import (
+-    Union, SchedulerType, Optional,
+-    Optimizer, TYPE_TO_SCHEDULER_FUNCTION
+-)
++from typing import Optional, Union
++
++from torch.optim import Optimizer
++from diffusers.optimization import SchedulerType, TYPE_TO_SCHEDULER_FUNCTION
+ 
+ def get_scheduler(
+     name: Union[str, SchedulerType],
+diff --git a/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py b/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py
+index 23b6f92..8cdf836 100644
+--- a/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py
++++ b/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py
+@@ -1,4 +1,5 @@
+ from typing import Dict, Tuple
++import os
+ import math
+ import torch
+ import torch.nn as nn
+@@ -20,6 +21,38 @@ import diffusion_policy.model.vision.crop_randomizer as dmvc
+ from diffusion_policy.common.pytorch_util import dict_apply, replace_submodules
+ 
+ 
++class HierarchicalGraphTokenEncoder(nn.Module):
++    """Encode hierarchical scene/task nodes into a small fixed token set."""
++    def __init__(self, scene_dim, task_dim, output_dim, hidden_dim=256, num_tokens=4):
++        super().__init__()
++        self.scene_proj = nn.Linear(scene_dim, hidden_dim)
++        self.task_proj = nn.Linear(task_dim, hidden_dim)
++        self.scene_msg = nn.Sequential(nn.Linear(hidden_dim * 2, hidden_dim), nn.GELU(), nn.Linear(hidden_dim, hidden_dim))
++        self.task_msg = nn.Sequential(nn.Linear(hidden_dim * 2, hidden_dim), nn.GELU(), nn.Linear(hidden_dim, hidden_dim))
++        self.scene_norm = nn.LayerNorm(hidden_dim)
++        self.task_norm = nn.LayerNorm(hidden_dim)
++        self.queries = nn.Parameter(torch.randn(1, num_tokens, hidden_dim) * 0.02)
++        self.pool = nn.MultiheadAttention(hidden_dim, 8, batch_first=True)
++        self.out = nn.Sequential(nn.LayerNorm(hidden_dim), nn.Linear(hidden_dim, output_dim))
++
++    @staticmethod
++    def _message(nodes, adj, layer, norm):
++        weights = adj.to(nodes.dtype)
++        neighbors = torch.bmm(weights, nodes) / weights.sum(-1, keepdim=True).clamp_min(1.)
++        return norm(nodes + layer(torch.cat((nodes, neighbors), dim=-1)))
++
++    def forward(self, graph):
++        scene = self._message(self.scene_proj(graph["scene_nodes"]), graph["scene_adj"], self.scene_msg, self.scene_norm)
++        task = self._message(self.task_proj(graph["task_nodes"]), graph["task_adj"], self.task_msg, self.task_norm)
++        grounding = graph["grounding"].to(scene.dtype)
++        scene = scene + torch.bmm(grounding, task) / grounding.sum(-1, keepdim=True).clamp_min(1.)
++        nodes = torch.cat((scene, task), dim=1)
++        mask = torch.cat((graph["scene_mask"], graph["task_mask"]), dim=1).bool()
++        queries = self.queries.expand(nodes.shape[0], -1, -1)
++        pooled, _ = self.pool(queries, nodes, nodes, key_padding_mask=~mask, need_weights=False)
++        return self.out(pooled)
++
++
+ class DiffusionTransformerHybridImagePolicy(BaseImagePolicy):
+     def __init__(self, 
+             shape_meta: dict,
+@@ -45,6 +78,7 @@ class DiffusionTransformerHybridImagePolicy(BaseImagePolicy):
+             time_as_cond=True,
+             obs_as_cond=True,
+             pred_action_steps_only=False,
++            graph_conditioning=None,
+             # parameters passed to step
+             **kwargs):
+         super().__init__()
+@@ -159,11 +193,13 @@ class DiffusionTransformerHybridImagePolicy(BaseImagePolicy):
+         output_dim = input_dim
+         cond_dim = obs_feature_dim if obs_as_cond else 0
+ 
++        self.graph_conditioning = graph_conditioning or {}
++        self.graph_token_count = int(self.graph_conditioning.get("num_tokens", 0)) if self.graph_conditioning.get("enabled", False) else 0
+         model = TransformerForDiffusion(
+             input_dim=input_dim,
+             output_dim=output_dim,
+             horizon=horizon,
+-            n_obs_steps=n_obs_steps,
++            n_obs_steps=n_obs_steps + self.graph_token_count,
+             cond_dim=cond_dim,
+             n_layer=n_layer,
+             n_head=n_head,
+@@ -196,6 +232,26 @@ class DiffusionTransformerHybridImagePolicy(BaseImagePolicy):
+         self.pred_action_steps_only = pred_action_steps_only
+         self.kwargs = kwargs
+ 
++        self.graph_encoder = None
++        self.future_graph_tokenizer = None
++        self.future_queries = None
++        self.future_pool = None
++        self.future_out = None
++        if self.graph_token_count:
++            self.graph_encoder = HierarchicalGraphTokenEncoder(
++                scene_dim=int(self.graph_conditioning.get("scene_node_dim", 521)),
++                task_dim=int(self.graph_conditioning.get("task_node_dim", 517)),
++                output_dim=obs_feature_dim,
++                hidden_dim=int(self.graph_conditioning.get("hidden_dim", 256)),
++                num_tokens=self.graph_token_count)
++            if self.graph_conditioning.get("mode") == "future":
++                from graph_world_model.robocasa_benchmark_vla import FrozenWorldModelGraphTokenizer
++                self.future_graph_tokenizer = FrozenWorldModelGraphTokenizer.from_checkpoint(
++                    self.graph_conditioning["world_model_checkpoint"], token_dim=512)
++                self.future_queries = nn.Parameter(torch.randn(1, self.graph_token_count, 512) * 0.02)
++                self.future_pool = nn.MultiheadAttention(512, 8, batch_first=True)
++                self.future_out = nn.Sequential(nn.LayerNorm(512), nn.Linear(512, obs_feature_dim))
++
+         if num_inference_steps is None:
+             num_inference_steps = noise_scheduler.config.num_train_timesteps
+         self.num_inference_steps = num_inference_steps
+@@ -248,7 +304,12 @@ class DiffusionTransformerHybridImagePolicy(BaseImagePolicy):
+         """
+         assert 'past_action' not in obs_dict # not implemented yet
+         # normalize input
+-        nobs = self.normalizer.normalize(obs_dict)
++        graph = obs_dict.get("graph")
++        visual_obs = {k: v for k, v in obs_dict.items() if k != "graph"}
++        if graph is not None and self.graph_conditioning.get("mode") == "future":
++            graph = dict(graph)
++            graph["wm_observation_tokens"] = self._live_wm_observation_tokens(visual_obs)
++        nobs = self.normalizer.normalize(visual_obs)
+         value = next(iter(nobs.values()))
+         B, To = value.shape[:2]
+         T = self.horizon
+@@ -269,6 +330,8 @@ class DiffusionTransformerHybridImagePolicy(BaseImagePolicy):
+             nobs_features = self.obs_encoder(this_nobs)
+             # reshape back to B, To, Do
+             cond = nobs_features.reshape(B, To, -1)
++            if self.graph_token_count:
++                cond = torch.cat((cond, self._graph_tokens(graph)), dim=1)
+             shape = (B, T, Da)
+             if self.pred_action_steps_only:
+                 shape = (B, self.n_action_steps, Da)
+@@ -328,6 +391,15 @@ class DiffusionTransformerHybridImagePolicy(BaseImagePolicy):
+             "params": self.obs_encoder.parameters(),
+             "weight_decay": obs_encoder_weight_decay
+         })
++        if self.graph_encoder is not None:
++            optim_groups.append({"params": self.graph_encoder.parameters(), "weight_decay": transformer_weight_decay})
++        if self.future_graph_tokenizer is not None:
++            trainable = [p for p in self.future_graph_tokenizer.parameters() if p.requires_grad]
++            if trainable:
++                optim_groups.append({"params": trainable, "weight_decay": transformer_weight_decay})
++            optim_groups.append({"params": [self.future_queries], "weight_decay": 0.0})
++            optim_groups.append({"params": self.future_pool.parameters(), "weight_decay": transformer_weight_decay})
++            optim_groups.append({"params": self.future_out.parameters(), "weight_decay": transformer_weight_decay})
+         optimizer = torch.optim.AdamW(
+             optim_groups, lr=learning_rate, betas=betas
+         )
+@@ -352,6 +424,8 @@ class DiffusionTransformerHybridImagePolicy(BaseImagePolicy):
+             nobs_features = self.obs_encoder(this_nobs)
+             # reshape back to B, T, Do
+             cond = nobs_features.reshape(batch_size, To, -1)
++            if self.graph_token_count:
++                cond = torch.cat((cond, self._graph_tokens(batch["graph"])), dim=1)
+             if self.pred_action_steps_only:
+                 start = To - 1
+                 end = start + self.n_action_steps
+@@ -405,3 +479,86 @@ class DiffusionTransformerHybridImagePolicy(BaseImagePolicy):
+         loss = reduce(loss, 'b ... -> b (...)', 'mean')
+         loss = loss.mean()
+         return loss
++
++    def _graph_tokens(self, graph):
++        if graph is None:
++            raise KeyError("graph-conditioned policy requires obs/batch['graph']")
++        if self.graph_conditioning.get("mode", "current") == "current":
++            graph_tokens = self.graph_encoder(graph)
++            if os.environ.get("GWM_VIZ_TRACE", "0") == "1":
++                # This is the exact tensor appended to the VLA observation
++                # conditioning sequence, not a post-hoc graph embedding.
++                self._viz_graph_tokens = graph_tokens.detach().cpu().numpy()
++            return graph_tokens
++        from graph_world_model.independent_world_model import IndependentWorldModelInput
++        from graph_world_model.types import GraphBatch
++        def graph_batch(prefix):
++            nodes = graph[f"{prefix}_nodes"]
++            adj = graph[f"{prefix}_adj"].bool()
++            edge = torch.zeros(*adj.shape, 6, device=nodes.device, dtype=nodes.dtype)
++            edge[..., 0] = adj
++            return GraphBatch(nodes, edge, adj, graph[f"{prefix}_types"].long(), graph[f"{prefix}_mask"].bool())
++        inputs = IndependentWorldModelInput(
++            observation_tokens=graph["wm_observation_tokens"],
++            instruction_tokens=graph["wm_instruction_tokens"],
++            scene_graph=graph_batch("scene"), task_graph=graph_batch("task"),
++            task_scene_grounding=graph["grounding"].bool())
++        predicted = self.future_graph_tokenizer(inputs)
++        if os.environ.get("GWM_VIZ_TRACE", "0") == "1":
++            prediction = predicted.prediction
++            self._viz_future_graph = {
++                "scene_nodes": (
++                    inputs.scene_graph.node_features + prediction.scene.node_delta
++                ).detach().cpu().numpy(),
++                "scene_adj": (
++                    prediction.scene.edge_logits.sigmoid() >= 0.5
++                ).detach().cpu().numpy(),
++                "task_nodes": (
++                    inputs.task_graph.node_features + prediction.task.node_delta
++                ).detach().cpu().numpy(),
++                "task_adj": (
++                    prediction.task.edge_logits.sigmoid() >= 0.5
++                ).detach().cpu().numpy(),
++                "grounding": (
++                    prediction.grounding_logits.sigmoid() >= 0.5
++                ).detach().cpu().numpy(),
++            }
++        # Pool the WM prediction with the same fixed query count used by current-G.
++        tokens = predicted.tokens[:, 1:]
++        mask = predicted.mask[:, 1:]
++        queries = self.future_queries.expand(tokens.shape[0], -1, -1)
++        pooled, _ = self.future_pool(queries, tokens, tokens, key_padding_mask=~mask, need_weights=False)
++        graph_tokens = self.future_out(pooled)
++        if os.environ.get("GWM_VIZ_TRACE", "0") == "1":
++            # The decoded nodes above are an interpretable readout. These
++            # projected latent tokens are the actual future-graph VLA input.
++            self._viz_graph_tokens = graph_tokens.detach().cpu().numpy()
++        return graph_tokens
++
++    @torch.inference_mode()
++    def _live_wm_observation_tokens(self, obs):
++        """Encode the current three rollout cameras exactly as the WM cache does."""
++        if not hasattr(self, "_runtime_wm_visual"):
++            from torchvision.models import resnet18
++            visual = resnet18(weights=None)
++            visual.load_state_dict(torch.load(
++                "/home/ubuntu/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth",
++                map_location="cpu", weights_only=True))
++            visual.fc = nn.Identity()
++            visual.requires_grad_(False).eval().to(self.device)
++            # Runtime cache only: avoid registering it as a policy submodule,
++            # which would otherwise leak these fixed weights into checkpoints.
++            object.__setattr__(self, "_runtime_wm_visual", visual)
++        keys = ("robot0_agentview_right_image", "robot0_agentview_left_image",
++                "robot0_eye_in_hand_image")
++        mean = torch.tensor([.485, .456, .406], device=self.device)[None, :, None, None]
++        std = torch.tensor([.229, .224, .225], device=self.device)[None, :, None, None]
++        encoded = []
++        for key in keys:
++            image = obs[key][:, -1].float()
++            image = F.interpolate(image, (224, 224), mode="bilinear", align_corners=False)
++            encoded.append(self._runtime_wm_visual((image - mean) / std))
++        # The fourth cache token is reserved for proprioception and was zero in
++        # the pretraining cache, so retain the same distribution at evaluation.
++        encoded.append(torch.zeros_like(encoded[0]))
++        return torch.stack(encoded, dim=1)
+diff --git a/diffusion_policy/workspace/train_diffusion_transformer_hybrid_workspace.py b/diffusion_policy/workspace/train_diffusion_transformer_hybrid_workspace.py
+index 41cbebc..65b425c 100644
+--- a/diffusion_policy/workspace/train_diffusion_transformer_hybrid_workspace.py
++++ b/diffusion_policy/workspace/train_diffusion_transformer_hybrid_workspace.py
+@@ -18,6 +18,7 @@ import random
+ import wandb
+ import tqdm
+ import pickle
++import dill
+ import numpy as np
+ import shutil
+ from diffusion_policy.workspace.base_workspace import BaseWorkspace
+@@ -109,16 +110,49 @@ class TrainDiffusionTransformerHybridWorkspace(BaseWorkspace):
+         self._output_dir = data_list[0]
+ 
+         # resume training
++        resumed = False
+         if cfg.training.resume:
+             lastest_ckpt_path = self.get_checkpoint_path()
+             if lastest_ckpt_path.is_file():
+                 accelerator.print(f"Resuming from checkpoint {lastest_ckpt_path}")
+                 self.load_checkpoint(path=lastest_ckpt_path)
++                # Checkpoints are written before the end-of-epoch counters are
++                # advanced. Continue at the following epoch/step.
++                self.epoch += 1
++                self.global_step += 1
++                resumed = True
++                accelerator.print(
++                    f"Resume state: next_epoch={self.epoch}, "
++                    f"global_step={self.global_step}")
++            else:
++                accelerator.print(
++                    f"Resume requested but no checkpoint found at "
++                    f"{lastest_ckpt_path}; using task initialization")
+         
+-        if "ckpt_path" in cfg.task and cfg.task.ckpt_path is not None:
++        if (not resumed) and "ckpt_path" in cfg.task and cfg.task.ckpt_path is not None:
+             accelerator.print(f"Initializing from checkpoint {cfg.task.ckpt_path}")
+-            if cfg.training.resume:
+-                self.load_checkpoint(path=cfg.task.ckpt_path)
++            initialize_model_only = bool(
++                cfg.task.get("initialize_model_only", False))
++            strict = bool(cfg.task.get("checkpoint_strict", True))
++            if initialize_model_only:
++                payload = torch.load(
++                    cfg.task.ckpt_path, map_location="cpu", pickle_module=dill)
++                for key in ("model", "ema_model"):
++                    if key in payload.get("state_dicts", {}) and hasattr(self, key):
++                        target = getattr(self, key)
++                        source = payload["state_dicts"][key]
++                        if strict:
++                            target.load_state_dict(source)
++                        else:
++                            current = target.state_dict()
++                            compatible = {
++                                name: value for name, value in source.items()
++                                if name in current and current[name].shape == value.shape
++                            }
++                            target.load_state_dict(compatible, strict=False)
++                        accelerator.print(
++                            f"Loaded {key}: {len(source)} tensors "
++                            f"(strict={strict})")
+             else:
+                 self.load_checkpoint(path=cfg.task.ckpt_path, include_keys=[])
+ 
+@@ -229,9 +263,15 @@ class TrainDiffusionTransformerHybridWorkspace(BaseWorkspace):
+             cfg.task.env_runner.max_steps = 40
+ 
+         # training loop
+-        log_path = os.path.join(self.output_dir, 'logs.json.txt')
++        log_name = ('logs.json.txt' if accelerator.is_main_process
++                    else f'logs.rank{accelerator.process_index}.json.txt')
++        log_path = os.path.join(self.output_dir, log_name)
+         with JsonLogger(log_path) as json_logger:
+-            for local_epoch_idx in range(cfg.training.num_epochs):
++            remaining_epochs = max(int(cfg.training.num_epochs) - int(self.epoch), 0)
++            accelerator.print(
++                f"Training to {cfg.training.num_epochs} total epochs: "
++                f"{remaining_epochs} epoch(s) remaining")
++            for local_epoch_idx in range(remaining_epochs):
+                 self.model.train()
+                 step_log = dict()
+                 # ========= train for this epoch ==========
+@@ -352,7 +392,11 @@ class TrainDiffusionTransformerHybridWorkspace(BaseWorkspace):
+                         with torch.no_grad():
+                             # sample trajectory from training set, and evaluate difference
+                             batch = dict_apply(train_sampling_batch, lambda x: x.to(device, non_blocking=True))
+-                            obs_dict = batch['obs']
++                            obs_dict = dict(batch['obs'])
++                            # Graph-conditioned policies require the aligned graph
++                            # during the periodic action-sampling sanity check too.
++                            if 'graph' in batch:
++                                obs_dict['graph'] = batch['graph']
+                             gt_action = batch['action']
+                             
+                             result = policy.predict_action(obs_dict)
+@@ -369,7 +413,13 @@ class TrainDiffusionTransformerHybridWorkspace(BaseWorkspace):
+                     accelerator.wait_for_everyone()
+                 
+                 # checkpoint
+-                if self.epoch > 0 and (self.epoch % cfg.training.checkpoint_every) == 0:
++                is_final_epoch = self.epoch == int(cfg.training.num_epochs) - 1
++                # Always persist the final epoch, including a one-epoch smoke
++                # run whose only epoch is numbered zero. Periodic checkpoints
++                # still skip epoch zero for normal multi-epoch training.
++                if is_final_epoch or (
++                        self.epoch > 0
++                        and (self.epoch % cfg.training.checkpoint_every) == 0):
+                     if accelerator.is_main_process:
+                         model_ddp = self.model
+                         self.model = accelerator.unwrap_model(self.model)
+diff --git a/eval_robocasa.py b/eval_robocasa.py
+index daa4089..7cf0fd0 100644
+--- a/eval_robocasa.py
++++ b/eval_robocasa.py
+@@ -29,7 +29,8 @@ from robocasa.utils.dataset_registry_utils import get_task_horizon
+ from robocasa.utils.dataset_registry import TASK_SET_REGISTRY
+ 
+ 
+-def eval_task(checkpoint, base_output_dir, device, task, num_rollouts, num_envs, split, overwrite):
++def eval_task(checkpoint, base_output_dir, device, task, num_rollouts, num_envs,
++              split, overwrite, base_seed=None):
+     if base_output_dir is None:
+         base_output_dir = os.path.join(os.path.dirname(checkpoint), "../evals", os.path.basename(checkpoint).replace(".ckpt", ""), split)
+ 
+@@ -47,17 +48,44 @@ def eval_task(checkpoint, base_output_dir, device, task, num_rollouts, num_envs,
+     payload = torch.load(open(checkpoint, 'rb'), pickle_module=dill)
+     cfg = payload['cfg']
+     cfg = copy.deepcopy(OmegaConf.to_container(cfg))
+-    cfg["task"]["env_runner"]["env_kwargs"] = {
+-        "split": split,
+-        "seed": 1111111,
+-        "env_name": task,
+-    }
++    # Some resumed fine-tuning checkpoints retained the initialization config
++    # inside the serialized payload even though Hydra used graph overrides to
++    # construct the trained model. Recover those architecture-critical fields
++    # from the immutable run config next to the checkpoint.
++    run_config = pathlib.Path(checkpoint).resolve().parent.parent / ".hydra" / "config.yaml"
++    if run_config.exists():
++        saved_cfg = OmegaConf.to_container(OmegaConf.load(run_config), resolve=False)
++        saved_policy = saved_cfg.get("policy", {})
++        saved_graph = saved_policy.get("graph_conditioning", {})
++        if saved_graph.get("enabled", False):
++            cfg["policy"]["_target_"] = saved_policy.get(
++                "_target_", cfg["policy"].get("_target_"))
++            cfg["policy"]["graph_conditioning"] = copy.deepcopy(saved_graph)
++    env_kwargs = cfg["task"]["env_runner"].setdefault("env_kwargs", {})
++    robocasa_split = None if str(split).lower() in {"none", "null"} else split
++    env_kwargs.update({"split": robocasa_split, "seed": base_seed, "env_name": task})
++    if env_kwargs.get("obj_instance_split") == "test":
++        env_kwargs["obj_instance_split"] = "target"
++    for duplicate in ("use_camera_obs", "use_object_obs", "has_renderer",
++                      "has_offscreen_renderer", "ignore_done"):
++        env_kwargs.pop(duplicate, None)
++    graph_enabled = bool(cfg["policy"].get("graph_conditioning", {}).get("enabled", False))
++    cfg["task"]["env_runner"]["online_graph"] = graph_enabled
++    if graph_enabled:
++        default_cache = os.path.join(
++            os.environ.get("GWM_CACHE_ROOT", "graph_cache"),
++            "independent_wm_cache_all", task, "episode_000000.npz")
++        cfg["task"]["env_runner"]["graph_template"] = os.environ.get(
++            "ROBOCASA_RUNTIME_GRAPH_TEMPLATE", default_cache)
++    cfg["task"]["env_runner"]["n_test_vis"] = 0
+     cfg = OmegaConf.create(cfg)
+ 
+     horizon = get_task_horizon(task=task)
+     
+     cfg.task.env_runner.n_train = 0
+     cfg.task.env_runner.n_test = num_rollouts
++    if base_seed is not None:
++        cfg.task.env_runner.test_start_seed = int(base_seed)
+ 
+     # set dataset path and horizon
+     cfg.task.env_runner.max_steps = int(horizon)
+@@ -66,6 +94,14 @@ def eval_task(checkpoint, base_output_dir, device, task, num_rollouts, num_envs,
+     cls = hydra.utils.get_class(cfg._target_)
+     workspace = cls(cfg, output_dir=output_dir)
+     workspace: BaseWorkspace
++    # The future-graph policy lazily creates a frozen runtime-only visual
++    # encoder. Older checkpoints may contain it because nn.Module registered
++    # the cache as a trainable child. It is reconstructed deterministically at
++    # rollout time, so it must not participate in strict policy loading.
++    for state_dict in payload.get("state_dicts", {}).values():
++        for key in list(state_dict):
++            if key.startswith("_runtime_wm_visual."):
++                del state_dict[key]
+     workspace.load_payload(payload, exclude_keys=None, include_keys=None)
+     
+     # get policy from workspace
+@@ -124,16 +160,20 @@ def main():
+     parser.add_argument('-n', '--num_rollouts', default=50, type=int)
+     parser.add_argument('-e', '--num_envs', default=5, type=int)
+     parser.add_argument('-s', '--split', required=True)
++    parser.add_argument('--base_seed', default=None, type=int)
++    parser.add_argument('--overwrite', action='store_true')
+     args = parser.parse_args()
+ 
+     all_tasks = []
+     for task_soup_i in args.task_set:
+-        all_tasks += TASK_SET_REGISTRY[task_soup_i]
++        all_tasks += TASK_SET_REGISTRY.get(task_soup_i, [task_soup_i])
+     all_tasks = set(all_tasks)
+     
+     for task_i, task in enumerate(all_tasks):
+         print(colored(f"[{task_i+1}/{len(all_tasks)}] running evals for {task}", "yellow"))
+-        eval_task(args.checkpoint, args.output_dir, args.device, task, args.num_rollouts, args.num_envs, args.split, overwrite=False)
++        eval_task(args.checkpoint, args.output_dir, args.device, task,
++                  args.num_rollouts, args.num_envs, args.split,
++                  overwrite=args.overwrite, base_seed=args.base_seed)
+ 
+ if __name__ == '__main__':
+-    main()
+\ No newline at end of file
++    main()
