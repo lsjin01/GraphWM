@@ -28,12 +28,16 @@ SCENE_EDGE_TYPES = {
     "contains": 1,
     "has_part": 2,
     "temporally_contains": 3,
+    "holds": 4,
     "held_by": 4,
-    "near": 5,
+    "supports": 5,
+    "on": 5,
+    "aligned_under": 6,
     "under": 6,
-    "on": 7,
-    "inside": 8,
-    "contact": 9,
+    "activates": 7,
+    "controls": 8,
+    "near": 9,
+    "contact": 10,
 }
 TASK_EDGE_TYPES = {"decomposes_to": 1, "precedes": 2}
 

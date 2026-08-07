@@ -79,6 +79,58 @@ def snapshot(env, frame: int) -> dict:
                 "gripper_button_far": bool(machine.gripper_button_far(env)),
             }
         )
+    if hasattr(env, "stove") and "obj" in env.objects:
+        from robocasa.utils import object_utils as OU
+
+        stove = env.stove
+        kettle = env.objects["obj"]
+        kettle_body = env.sim.model.body_name2id(kettle.root_body)
+        kettle_xy = np.asarray(env.sim.data.body_xpos[kettle_body])[:2]
+        knobs_state = stove.get_knobs_state(env=env)
+        on_stove = bool(OU.check_obj_fixture_contact(env, "obj", stove))
+        burner_location = None
+        burner_distance = None
+        if on_stove:
+            for location, site in stove.burner_sites.items():
+                if site is None:
+                    continue
+                site_xy = np.asarray(env.sim.data.get_site_xpos(site.get("name")))[:2]
+                distance = float(np.linalg.norm(site_xy - kettle_xy))
+                if burner_distance is None or distance < burner_distance:
+                    burner_location = location
+                    burner_distance = distance
+        on_burner = bool(burner_distance is not None and burner_distance < 0.15)
+        burner_on = bool(
+            on_burner
+            and burner_location in knobs_state
+            and stove.is_burner_on(env=env, burner_loc=burner_location)
+        )
+        active_burners = [
+            location
+            for location in knobs_state
+            if stove.is_burner_on(env=env, burner_loc=location)
+        ]
+        counter_contact = bool(
+            hasattr(env, "counter")
+            and OU.check_obj_fixture_contact(env, "obj", env.counter)
+        )
+        distractor_on_stove = bool(
+            "stove_distr" in env.objects
+            and OU.check_obj_fixture_contact(env, "stove_distr", stove)
+        )
+        predicates.update(
+            {
+                "kettle_on_counter": counter_contact,
+                "kettle_on_stove": on_stove,
+                "kettle_on_burner": on_burner,
+                "kettle_burner_location": burner_location,
+                "kettle_burner_distance": burner_distance,
+                "kettle_burner_on": burner_on,
+                "active_burners": active_burners,
+                "gripper_kettle_far": bool(OU.gripper_obj_far(env)),
+                "distractor_on_stove": distractor_on_stove,
+            }
+        )
 
     return {
         "frame": frame,

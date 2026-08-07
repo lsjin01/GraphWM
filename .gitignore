@@ -5,6 +5,7 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
+.conda/
 .env
 .env.*
 !.env.example
@@ -32,15 +33,14 @@ viz/**/*.pt
 viz/**/*.pth
 viz/**/*.ckpt
 viz/**/*.log
-viz/
 # External implementations are restored from the pinned dependency manifest.
 third_party/*
 !third_party/README.md
 !third_party/THIRD_PARTY.lock
 
 # Local datasets must never enter Git.
-datasets/
-data/
+/datasets/
+/data/
 *.hdf5
 *.h5
 *.mp4
