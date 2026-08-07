@@ -28,7 +28,8 @@ GRAPH_ROOT="${ROOT}/outputs/graph_gt/${TASK}"
 GRAPH_CACHE="${ROOT}/graph_cache/groot_oracle/${TASK}"
 DECODED_CACHE="${ROBOCASA_DATA_ROOT}/decoded_cache/${TASK}"
 BASE_MODEL="${ROOT}/checkpoints/robocasa365_gr00t_n1_5"
-OUTPUT="${ROOT}/outputs/groot_oracle_current/${TASK}/seed_${SEED}"
+OUTPUT="${GROOT_OUTPUT_DIR:-${ROOT}/outputs/groot_oracle_current/${TASK}/seed_${SEED}}"
+SAVE_STEPS="${SAVE_STEPS:-500}"
 NPROC="$(awk -F, '{print NF}' <<<"${GPUS}")"
 
 "${PYTHON}" "${ROOT}/scripts/cache/preflight_groot_oracle_cache.py" \
@@ -48,4 +49,4 @@ exec "${PYTHON}" -m torch.distributed.run --standalone --nproc_per_node="${NPROC
   --graph-root "${GRAPH_ROOT}" --graph-cache-root "${GRAPH_CACHE}" \
   --decoded-cache-root "${DECODED_CACHE}" --base-model-path "${BASE_MODEL}" \
   --output-dir "${OUTPUT}" --batch-size "${BATCH}" --max-steps "${STEPS}" \
-  --save-steps 500 --workers 8 --seed "${SEED}" 2>&1 | tee "${OUTPUT}/train.log"
+  --save-steps "${SAVE_STEPS}" --workers 8 --seed "${SEED}" 2>&1 | tee "${OUTPUT}/train.log"

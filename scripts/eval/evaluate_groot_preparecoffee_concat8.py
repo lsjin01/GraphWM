@@ -20,8 +20,12 @@ from gr00t.experiment.data_config import DATA_CONFIG_MAP
 from gr00t.model.policy import Gr00tPolicy, squeeze_dict_values
 from robocasa.utils.dataset_registry_utils import get_task_horizon
 
+from graph_world_model.eval.kettleboiling_runtime_graph import (
+    PRIMITIVES as KETTLE_PRIMITIVES,
+    KettleBoilingRuntimeGraph,
+)
 from graph_world_model.eval.preparecoffee_runtime_graph import (
-    PRIMITIVES,
+    PRIMITIVES as PREPARECOFFEE_PRIMITIVES,
     PrepareCoffeeRuntimeGraph,
 )
 from graph_world_model.groot_oracle_graph import GR00T_N1_5_OracleGraph
@@ -92,6 +96,9 @@ class OracleGraphPolicy(DirectRolloutPolicy):
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model-path", type=Path, required=True)
+    parser.add_argument(
+        "--task", choices=("PrepareCoffee", "KettleBoiling"), default="PrepareCoffee"
+    )
     parser.add_argument("--condition", choices=("baseline", "oracle_current"), required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--seeds", type=int, nargs="+", required=True)
@@ -103,7 +110,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--template",
         type=Path,
-        default=Path("outputs/graph_gt/PrepareCoffee/episode_000000.graph_gt.json.gz"),
+        default=None,
     )
     return parser.parse_args()
 
@@ -128,7 +135,13 @@ def _unwrap_gym_env(env: gym.Env) -> Any:
     return cursor
 
 
-def _panel(images: list[np.ndarray], frame: dict[str, Any], condition: str, seed: int) -> np.ndarray:
+def _panel(
+    images: list[np.ndarray],
+    frame: dict[str, Any],
+    condition: str,
+    seed: int,
+    primitives: tuple[str, ...],
+) -> np.ndarray:
     views = [cv2.cvtColor(image, cv2.COLOR_RGB2BGR) for image in images]
     top = np.concatenate(views, axis=1)
     canvas = np.full((top.shape[0] + 255, top.shape[1], 3), 245, np.uint8)
@@ -150,7 +163,7 @@ def _panel(images: list[np.ndarray], frame: dict[str, Any], condition: str, seed
     )
     cv2.putText(canvas, f"active: {active.split('/')[-1]}", (12, y0 + 30), cv2.FONT_HERSHEY_SIMPLEX, .55, (0, 80, 220), 2)
     states = frame["task_states"]
-    for i, task in enumerate(PRIMITIVES):
+    for i, task in enumerate(primitives):
         state = states[task]
         color = (30, 150, 30) if state == "completed" else (0, 80, 220) if state == "active" else (130, 130, 130)
         x = 12 + i * 188
@@ -159,9 +172,15 @@ def _panel(images: list[np.ndarray], frame: dict[str, Any], condition: str, seed
         cv2.putText(canvas, state, (x + 4, y0 + 85), cv2.FONT_HERSHEY_SIMPLEX, .38, color, 1)
 
     predicates = frame["predicates"]
+    def format_predicate(value: Any) -> str:
+        if isinstance(value, (bool, np.bool_)):
+            return str(int(value))
+        if isinstance(value, (float, np.floating)):
+            return f"{value:.2f}"
+        return str(value)
+
     pred_text = " | ".join(
-        f"{key}={value:.2f}" if isinstance(value, float) else f"{key}={int(value)}"
-        for key, value in predicates.items()
+        f"{key}={format_predicate(value)}" for key, value in predicates.items()
     )
     cv2.putText(canvas, pred_text, (12, y0 + 121), cv2.FONT_HERSHEY_SIMPLEX, .42, (50, 50, 50), 1)
     edges = ", ".join(f"{a.split('/')[-1]} -{r}-> {b.split('/')[-1]}" for a, b, r in frame["dynamic_edges"])
@@ -195,17 +214,26 @@ def main() -> None:
     policy = _make_policy(args)
     results = []
     saved_outcomes: set[str] = set()
+    if args.task == "KettleBoiling":
+        graph_builder_cls = KettleBoilingRuntimeGraph
+        primitives = KETTLE_PRIMITIVES
+    else:
+        graph_builder_cls = PrepareCoffeeRuntimeGraph
+        primitives = PREPARECOFFEE_PRIMITIVES
+    template = args.template or Path(
+        f"outputs/graph_gt/{args.task}/episode_000000.graph_gt.json.gz"
+    )
 
     for seed in args.seeds:
-        base = gym.make("robocasa/PrepareCoffee", split=args.split, enable_render=True)
+        base = gym.make(f"robocasa/{args.task}", split=args.split, enable_render=True)
         env = MultiStepWrapper(
             base,
             video_delta_indices=policy.video_delta_indices,
             state_delta_indices=policy.state_delta_indices,
             n_action_steps=args.n_action_steps,
-            max_episode_steps=get_task_horizon("PrepareCoffee"),
+            max_episode_steps=get_task_horizon(args.task),
         )
-        graph_builder = PrepareCoffeeRuntimeGraph(args.template)
+        graph_builder = graph_builder_cls(template)
         obs, _ = env.reset(seed=seed)
         graph_builder.reset()
         episode_frames: list[np.ndarray] = []
@@ -214,7 +242,9 @@ def main() -> None:
         while True:
             graph, graph_frame = graph_builder.extract(_unwrap_gym_env(env))
             images = [np.asarray(obs[key][-1]) for key in CAMERAS]
-            episode_frames.append(_panel(images, graph_frame, args.condition, seed))
+            episode_frames.append(
+                _panel(images, graph_frame, args.condition, seed, primitives)
+            )
             policy_obs = dict(obs)
             if args.condition == "oracle_current":
                 policy_obs.update(graph)
@@ -237,6 +267,7 @@ def main() -> None:
             json.dump(
                 {
                     "condition": args.condition,
+                    "task": args.task,
                     "checkpoint": str(args.model_path),
                     "split": args.split,
                     "results": results,

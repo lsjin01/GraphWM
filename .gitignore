@@ -6,6 +6,7 @@ __pycache__/
 .venv/
 venv/
 .conda/
+/MUJOCO_LOG.TXT
 .env
 .env.*
 !.env.example
