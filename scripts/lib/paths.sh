@@ -3,7 +3,7 @@
 
 GWM_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 GWM_PYTHON="${GWM_PYTHON:-$(command -v python3 || command -v python)}"
-ROBOCASA_DATA_ROOT="${ROBOCASA_DATA_ROOT:-${GWM_ROOT}/../robocasa365}"
+ROBOCASA_DATA_ROOT="${ROBOCASA_DATA_ROOT:-/dataset/robocasa365}"
 ROBOCASA_ROOT="${ROBOCASA_ROOT:-${ROBOCASA_DATA_ROOT}/code/robocasa}"
 ROBOSUITE_ROOT="${ROBOSUITE_ROOT:-${ROBOCASA_DATA_ROOT}/code/robosuite}"
 DIFFUSION_POLICY_ROOT="${DIFFUSION_POLICY_ROOT:-${GWM_ROOT}/third_party/diffusion_policy}"

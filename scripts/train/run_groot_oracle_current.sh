@@ -2,6 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+source "${ROOT}/scripts/lib/paths.sh"
 TASK="${1:?usage: $0 PrepareCoffee|KettleBoiling [gpus] [batch_per_gpu] [steps]}"
 GPUS="${2:-6,7}"
 BATCH="${3:-1}"
@@ -10,10 +11,10 @@ SEED="${SEED:-17}"
 
 case "${TASK}" in
   PrepareCoffee)
-    DATASET="${ROOT}/../robocasa365/raw_datasets/v1.0/target/composite/PrepareCoffee/20250812/lerobot"
+    DATASET="${ROBOCASA_DATA_ROOT}/raw_datasets/v1.0/target/composite/PrepareCoffee/20250812/lerobot"
     ;;
   KettleBoiling)
-    DATASET="${ROOT}/../robocasa365/raw_datasets/v1.0/target/composite/KettleBoiling/20250814/lerobot"
+    DATASET="${ROBOCASA_DATA_ROOT}/raw_datasets/v1.0/target/composite/KettleBoiling/20250814/lerobot"
     ;;
   *)
     echo "unsupported task: ${TASK}" >&2
@@ -25,7 +26,7 @@ PYTHON="${ROOT}/.conda/graphwm/bin/python"
 TRAIN="${ROOT}/scripts/train/train_groot_preparecoffee_oracle_feasibility.py"
 GRAPH_ROOT="${ROOT}/outputs/graph_gt/${TASK}"
 GRAPH_CACHE="${ROOT}/graph_cache/groot_oracle/${TASK}"
-DECODED_CACHE="${ROOT}/../robocasa365/decoded_cache/${TASK}"
+DECODED_CACHE="${ROBOCASA_DATA_ROOT}/decoded_cache/${TASK}"
 BASE_MODEL="${ROOT}/checkpoints/robocasa365_gr00t_n1_5"
 OUTPUT="${ROOT}/outputs/groot_oracle_current/${TASK}/seed_${SEED}"
 NPROC="$(awk -F, '{print NF}' <<<"${GPUS}")"

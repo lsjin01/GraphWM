@@ -2,9 +2,10 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+source "${ROOT}/scripts/lib/paths.sh"
 PYTHON="${ROOT}/third_party/Isaac-GR00T/.venv/bin/python"
 TRAIN="${ROOT}/scripts/train/train_groot_preparecoffee_oracle_feasibility.py"
-DATA="${ROOT}/../robocasa365/raw_datasets/v1.0/target/composite/PrepareCoffee/20250812/lerobot"
+DATA="${ROBOCASA_DATA_ROOT}/raw_datasets/v1.0/target/composite/PrepareCoffee/20250812/lerobot"
 GRAPH="${ROOT}/outputs/graph_gt/PrepareCoffee"
 CACHE="${ROOT}/graph_cache/groot_oracle/PrepareCoffee"
 DECODED_CACHE="${ROOT}/outputs/groot_preparecoffee_decoded_cache"

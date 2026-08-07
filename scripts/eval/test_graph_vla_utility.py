@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import os
 import random
 from pathlib import Path
 
@@ -144,17 +145,16 @@ def metrics(pred: np.ndarray, target: np.ndarray, chunk: int) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-root", type=Path, default=Path("../robocasa365"))
+    data_root = Path(os.environ.get("ROBOCASA_DATA_ROOT", "/dataset/robocasa365"))
+    parser.add_argument("--data-root", type=Path, default=data_root)
     parser.add_argument(
         "--graph-root", type=Path, default=Path("outputs/graph_gt/PrepareCoffee")
     )
     parser.add_argument(
         "--dataset",
         type=Path,
-        default=Path(
-            "../robocasa365/raw_datasets/v1.0/target/composite/"
-            "PrepareCoffee/20250812/lerobot"
-        ),
+        default=data_root
+        / "raw_datasets/v1.0/target/composite/PrepareCoffee/20250812/lerobot",
     )
     parser.add_argument("--output", type=Path, default=Path("outputs/experiments/preparecoffee/graph_vla_utility.json"))
     parser.add_argument("--epochs", type=int, default=30)

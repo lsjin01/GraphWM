@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="/data1/miplab/sjLee/graph_world_model"
-PY="/data1/miplab/sjLee/envs/graphmem/bin/python"
-DATA="${ROOT}/../robocasa365/raw_datasets/v1.0/target/composite/PrepareCoffee/20250812/lerobot"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+source "${ROOT}/scripts/lib/paths.sh"
+PY="${GWM_PYTHON:-${ROOT}/.conda/graphwm/bin/python}"
+DATA="${ROBOCASA_DATA_ROOT}/raw_datasets/v1.0/target/composite/PrepareCoffee/20250812/lerobot"
 OUT="${ROOT}/outputs/groot_preparecoffee_decoded_cache"
 LOG="${OUT}/logs"
 SHARDS="${1:-32}"

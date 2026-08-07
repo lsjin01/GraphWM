@@ -2,6 +2,7 @@
 set -euo pipefail
 
 cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+source "$PWD/scripts/lib/paths.sh"
 
 export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONPATH="$PWD/src:$PWD/third_party/Isaac-GR00T"
@@ -19,7 +20,7 @@ BASELINE="$ROOT/baseline"
 mkdir -p "$ORACLE" "$BASELINE"
 
 COMMON=(
-  --dataset-path "$PWD/../robocasa365/raw_datasets/v1.0/target/composite/PrepareCoffee/20250812/lerobot"
+  --dataset-path "$ROBOCASA_DATA_ROOT/raw_datasets/v1.0/target/composite/PrepareCoffee/20250812/lerobot"
   --decoded-cache-root "$PWD/outputs/groot_preparecoffee_decoded_cache"
   --base-model-path "$PWD/checkpoints/robocasa365_gr00t_n1_5/gr00t_n1-5/multitask_learning/checkpoint-120000"
   --batch-size 64
