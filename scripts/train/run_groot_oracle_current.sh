@@ -27,10 +27,25 @@ TRAIN="${ROOT}/scripts/train/train_groot_preparecoffee_oracle_feasibility.py"
 GRAPH_ROOT="${ROOT}/outputs/graph_gt/${TASK}"
 GRAPH_CACHE="${ROOT}/graph_cache/groot_oracle/${TASK}"
 DECODED_CACHE="${ROBOCASA_DATA_ROOT}/decoded_cache/${TASK}"
-BASE_MODEL="${ROOT}/checkpoints/robocasa365_gr00t_n1_5"
+BASE_MODEL="${GROOT_BASE_MODEL:-${ROOT}/checkpoints/robocasa365_gr00t_n1_5}"
 OUTPUT="${GROOT_OUTPUT_DIR:-${ROOT}/outputs/groot_oracle_current/${TASK}/seed_${SEED}}"
 SAVE_STEPS="${SAVE_STEPS:-500}"
+GRAPH_TOKENS="${GRAPH_TOKENS:-8}"
+GRAPH_INPUT_VARIANT="${GRAPH_INPUT_VARIANT:-learned_query}"
+GRAPH_FUSION_MODE="${GRAPH_FUSION_MODE:-append}"
+GRAPH_DROPOUT_PROBABILITY="${GRAPH_DROPOUT_PROBABILITY:-0.0}"
+ACTION_RESIDUAL_MAX_SCALE="${ACTION_RESIDUAL_MAX_SCALE:-0.1}"
+LORA_RANK="${LORA_RANK:-0}"
+LORA_ALPHA="${LORA_ALPHA:-32}"
+LORA_DROPOUT="${LORA_DROPOUT:-0.0}"
+LEARNING_RATE="${LEARNING_RATE:-3e-5}"
 NPROC="$(awk -F, '{print NF}' <<<"${GPUS}")"
+EXTRA_ARGS=()
+if [[ "${FREEZE_BASE_MODEL:-0}" == "1" ]]; then EXTRA_ARGS+=(--freeze-base-model); fi
+if [[ "${SAVE_FINAL_ONLY:-0}" == "1" ]]; then EXTRA_ARGS+=(--save-final-only); fi
+if [[ "${BENCHMARK_ONLY:-0}" == "1" ]]; then
+  EXTRA_ARGS+=(--benchmark-only)
+fi
 
 "${PYTHON}" "${ROOT}/scripts/cache/preflight_groot_oracle_cache.py" \
   --task "${TASK}" --dataset "${DATASET}" --graph-root "${GRAPH_ROOT}" \
@@ -49,4 +64,12 @@ exec "${PYTHON}" -m torch.distributed.run --standalone --nproc_per_node="${NPROC
   --graph-root "${GRAPH_ROOT}" --graph-cache-root "${GRAPH_CACHE}" \
   --decoded-cache-root "${DECODED_CACHE}" --base-model-path "${BASE_MODEL}" \
   --output-dir "${OUTPUT}" --batch-size "${BATCH}" --max-steps "${STEPS}" \
-  --save-steps "${SAVE_STEPS}" --workers 8 --seed "${SEED}" 2>&1 | tee "${OUTPUT}/train.log"
+  --save-steps "${SAVE_STEPS}" --workers 8 --seed "${SEED}" \
+  --num-graph-tokens "${GRAPH_TOKENS}" \
+  --graph-input-variant "${GRAPH_INPUT_VARIANT}" \
+  --graph-fusion-mode "${GRAPH_FUSION_MODE}" \
+  --graph-dropout-probability "${GRAPH_DROPOUT_PROBABILITY}" \
+  --action-residual-max-scale "${ACTION_RESIDUAL_MAX_SCALE}" \
+  --lora-rank "${LORA_RANK}" --lora-alpha "${LORA_ALPHA}" --lora-dropout "${LORA_DROPOUT}" \
+  --learning-rate "${LEARNING_RATE}" \
+  "${EXTRA_ARGS[@]}" 2>&1 | tee "${OUTPUT}/train.log"

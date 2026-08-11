@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 from pathlib import Path
 from typing import Any
 
@@ -100,6 +101,16 @@ def parse_args() -> argparse.Namespace:
         "--task", choices=("PrepareCoffee", "KettleBoiling"), default="PrepareCoffee"
     )
     parser.add_argument("--condition", choices=("baseline", "oracle_current"), required=True)
+    parser.add_argument(
+        "--graph-intervention",
+        choices=("aligned", "zero_tokens"),
+        default="aligned",
+        help=(
+            "Inference-only intervention for a graph-trained policy. zero_tokens "
+            "keeps graph token positions/masks but replaces encoder outputs with zero."
+        ),
+    )
+    parser.add_argument("--graph-residual-scale", type=float, default=1.0)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--seeds", type=int, nargs="+", required=True)
     parser.add_argument("--split", choices=("pretrain", "target"), default="target")
@@ -107,6 +118,22 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--denoising-steps", type=int, default=4)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--max-policy-steps", type=int, default=None)
+    parser.add_argument(
+        "--cpu-threads",
+        type=int,
+        default=4,
+        help="Intra-op CPU threads per evaluator process.",
+    )
+    parser.add_argument(
+        "--no-videos",
+        action="store_true",
+        help="Skip diagnostic panel construction and MP4 encoding for throughput runs.",
+    )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Reuse completed seeds from output-dir/results.json and evaluate only missing seeds.",
+    )
     parser.add_argument(
         "--template",
         type=Path,
@@ -118,7 +145,7 @@ def parse_args() -> argparse.Namespace:
 def _make_policy(args: argparse.Namespace) -> Gr00tPolicy:
     config = DATA_CONFIG_MAP["panda_omron"]
     cls = OracleGraphPolicy if args.condition == "oracle_current" else DirectRolloutPolicy
-    return cls(
+    policy = cls(
         model_path=str(args.model_path),
         embodiment_tag="new_embodiment",
         modality_config=config.modality_config(),
@@ -126,6 +153,18 @@ def _make_policy(args: argparse.Namespace) -> Gr00tPolicy:
         denoising_steps=args.denoising_steps,
         device=args.device,
     )
+    if args.condition == "oracle_current" and getattr(policy.model, "graph_fusion", None) is not None:
+        policy.model.graph_fusion.residual_scale = args.graph_residual_scale
+    elif args.graph_residual_scale != 1.0:
+        raise ValueError("--graph-residual-scale requires a residual graph checkpoint")
+    if args.graph_intervention != "aligned":
+        if args.condition != "oracle_current":
+            raise ValueError("Graph interventions require --condition oracle_current")
+        if args.graph_intervention == "zero_tokens":
+            policy.model.graph_encoder.register_forward_hook(
+                lambda _module, _inputs, output: torch.zeros_like(output)
+            )
+    return policy
 
 
 def _unwrap_gym_env(env: gym.Env) -> Any:
@@ -141,6 +180,7 @@ def _panel(
     condition: str,
     seed: int,
     primitives: tuple[str, ...],
+    graph_intervention: str,
 ) -> np.ndarray:
     views = [cv2.cvtColor(image, cv2.COLOR_RGB2BGR) for image in images]
     top = np.concatenate(views, axis=1)
@@ -154,7 +194,7 @@ def _panel(
     active = frame.get("active_task") or "completed"
     cv2.putText(
         canvas,
-        f"{condition} | seed {seed} | LIVE POLICY GRAPH INPUT",
+        f"{condition}/{graph_intervention} | seed {seed} | LIVE POLICY GRAPH INPUT",
         (12, y0),
         cv2.FONT_HERSHEY_SIMPLEX,
         .58,
@@ -187,7 +227,13 @@ def _panel(
     cv2.putText(canvas, edges[:115], (12, y0 + 150), cv2.FONT_HERSHEY_SIMPLEX, .38, (60, 60, 60), 1)
     cv2.putText(
         canvas,
-        "Graph is policy input" if condition == "oracle_current" else "Graph shown for diagnosis only (baseline input: RGB+state+instruction)",
+        (
+            "Graph encoder output is ZERO (token positions and mask retained)"
+            if graph_intervention == "zero_tokens"
+            else "Graph is policy input"
+            if condition == "oracle_current"
+            else "Graph shown for diagnosis only (baseline input: RGB+state+instruction)"
+        ),
         (12, y0 + 185),
         cv2.FONT_HERSHEY_SIMPLEX,
         .48,
@@ -210,10 +256,48 @@ def _write_video(path: Path, frames: list[np.ndarray], fps: int = 8) -> None:
 
 def main() -> None:
     args = parse_args()
+    if args.cpu_threads < 1:
+        raise ValueError("--cpu-threads must be positive")
+    torch.set_num_threads(args.cpu_threads)
+    torch.set_num_interop_threads(min(2, args.cpu_threads))
+    cv2.setNumThreads(1)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    policy = _make_policy(args)
+    result_path = args.output_dir / "results.json"
     results = []
     saved_outcomes: set[str] = set()
+    if args.resume and result_path.is_file():
+        previous = json.loads(result_path.read_text())
+        expected_metadata = {
+            "condition": args.condition,
+            "graph_intervention": args.graph_intervention,
+            "graph_residual_scale": args.graph_residual_scale,
+            "task": args.task,
+            "split": args.split,
+        }
+        for key, expected in expected_metadata.items():
+            actual = previous.get(key, "aligned" if key == "graph_intervention" else None)
+            if actual != expected:
+                raise ValueError(
+                    f"Cannot resume {result_path}: {key}={actual!r}, expected {expected!r}"
+                )
+        results = list(previous.get("results", []))
+        requested = set(args.seeds)
+        existing = {int(row["seed"]) for row in results}
+        if len(existing) != len(results):
+            raise ValueError(f"Duplicate seeds in resumable result: {result_path}")
+        if not existing.issubset(requested):
+            raise ValueError(
+                f"Resume output contains seeds outside this shard: {sorted(existing-requested)}"
+            )
+        for path in (args.output_dir / "candidates").glob("*.mp4"):
+            for outcome in ("success", "failure"):
+                if f"_{outcome}_" in path.name:
+                    saved_outcomes.add(outcome)
+    completed_seeds = {int(row["seed"]) for row in results}
+    policy = _make_policy(args)
+    graph_variant = getattr(
+        policy.model.config, "oracle_graph_cfg", {}
+    ).get("graph_input_variant", "learned_query")
     if args.task == "KettleBoiling":
         graph_builder_cls = KettleBoilingRuntimeGraph
         primitives = KETTLE_PRIMITIVES
@@ -225,6 +309,14 @@ def main() -> None:
     )
 
     for seed in args.seeds:
+        if seed in completed_seeds:
+            print(f"seed={seed} already complete; resume skip", flush=True)
+            continue
+        random.seed(seed)
+        np.random.seed(seed)
+        torch.manual_seed(seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(seed)
         base = gym.make(f"robocasa/{args.task}", split=args.split, enable_render=True)
         env = MultiStepWrapper(
             base,
@@ -236,18 +328,38 @@ def main() -> None:
         graph_builder = graph_builder_cls(template)
         obs, _ = env.reset(seed=seed)
         graph_builder.reset()
+        if hasattr(policy.model, "reset_oracle_graph_history"):
+            policy.model.reset_oracle_graph_history()
+        previous_graph: dict[str, np.ndarray] | None = None
         episode_frames: list[np.ndarray] = []
         success = False
         policy_steps = 0
         while True:
             graph, graph_frame = graph_builder.extract(_unwrap_gym_env(env))
-            images = [np.asarray(obs[key][-1]) for key in CAMERAS]
-            episode_frames.append(
-                _panel(images, graph_frame, args.condition, seed, primitives)
-            )
+            if not args.no_videos and len(saved_outcomes) < 2:
+                images = [np.asarray(obs[key][-1]) for key in CAMERAS]
+                episode_frames.append(
+                    _panel(
+                        images,
+                        graph_frame,
+                        args.condition,
+                        seed,
+                        primitives,
+                        args.graph_intervention,
+                    )
+                )
             policy_obs = dict(obs)
             if args.condition == "oracle_current":
                 policy_obs.update(graph)
+                if graph_variant in {"temporal_delta", "relative_event"}:
+                    prior = previous_graph if previous_graph is not None else graph
+                    policy_obs.update({
+                        key.replace("oracle_", "oracle_prev_", 1): value
+                        for key, value in prior.items()
+                    })
+                    previous_graph = {
+                        key: np.array(value, copy=True) for key, value in graph.items()
+                    }
             action = policy.get_action(policy_obs)
             obs, reward, terminated, truncated, info = env.step(action)
             success |= bool(reward > 0) or bool(np.asarray(info.get("success", False)).any())
@@ -257,16 +369,23 @@ def main() -> None:
             ):
                 break
         outcome = "success" if success else "failure"
-        if outcome not in saved_outcomes:
-            video_path = args.output_dir / "candidates" / f"{args.condition}_{outcome}_seed{seed}.mp4"
+        if not args.no_videos and outcome not in saved_outcomes:
+            video_path = (
+                args.output_dir
+                / "candidates"
+                / f"{args.condition}_{args.graph_intervention}_{outcome}_seed{seed}.mp4"
+            )
             _write_video(video_path, episode_frames)
             saved_outcomes.add(outcome)
         result = {"seed": seed, "success": success, "policy_steps": policy_steps}
         results.append(result)
-        with open(args.output_dir / "results.json", "w") as stream:
+        results.sort(key=lambda row: int(row["seed"]))
+        with open(result_path, "w") as stream:
             json.dump(
                 {
                     "condition": args.condition,
+                    "graph_intervention": args.graph_intervention,
+                    "graph_residual_scale": args.graph_residual_scale,
                     "task": args.task,
                     "checkpoint": str(args.model_path),
                     "split": args.split,

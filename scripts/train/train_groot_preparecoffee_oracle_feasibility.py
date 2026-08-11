@@ -19,7 +19,11 @@ from gr00t.model.gr00t_n1 import GR00T_N1_5
 
 from graph_world_model.groot_oracle_graph import (
     GR00T_N1_5_OracleGraph,
-    OracleSceneTaskGraphEncoder,
+    GraphResidualFusion,
+    ObservationConditionedActionResidual,
+    LoRALinear,
+    inject_action_head_lora,
+    build_oracle_graph_encoder,
     OracleGraphDatasetMixin,
 )
 
@@ -75,6 +79,32 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--learning-rate", type=float, default=3e-5)
+    parser.add_argument("--num-graph-tokens", type=int, default=8)
+    parser.add_argument(
+        "--graph-input-variant",
+        choices=(
+            "learned_query",
+            "typed_nodes",
+            "typed_relational",
+            "relative_relational",
+            "relative_event",
+            "symbolic_relational",
+            "temporal_delta",
+            "active_frontier",
+            "dual_stream_gated",
+            "robust_relational",
+            "hierarchical_multiscale",
+        ),
+        default="learned_query",
+    )
+    parser.add_argument("--lora-rank", type=int, default=0)
+    parser.add_argument("--lora-alpha", type=float, default=32.0)
+    parser.add_argument("--lora-dropout", type=float, default=0.0)
+    parser.add_argument("--graph-fusion-mode", choices=("append", "residual", "action_residual"), default="append")
+    parser.add_argument("--action-residual-max-scale", type=float, default=0.1)
+    parser.add_argument("--graph-dropout-probability", type=float, default=0.0)
+    parser.add_argument("--freeze-base-model", action="store_true")
+    parser.add_argument("--save-final-only", action="store_true")
     parser.add_argument(
         "--benchmark-only",
         action="store_true",
@@ -98,7 +128,11 @@ def main() -> None:
         if args.graph_root is None or args.graph_cache_root is None:
             raise ValueError("oracle_current requires --graph-root and --graph-cache-root")
         dataset = OracleLeRobotDataset(**common_dataset)
-        dataset.configure_oracle_graphs(args.graph_root, args.graph_cache_root)
+        dataset.configure_oracle_graphs(
+            args.graph_root,
+            args.graph_cache_root,
+            temporal_offset=5 if args.graph_input_variant in {"temporal_delta", "relative_event"} else 0,
+        )
         model_cls = GR00T_N1_5_OracleGraph
     else:
         dataset = CachedLeRobotDataset(**common_dataset)
@@ -117,12 +151,69 @@ def main() -> None:
         # are absent from the base checkpoint backed by uninitialized storage.
         # Recreate every graph-only module explicitly and deterministically.
         torch.manual_seed(args.seed)
-        model.graph_encoder = OracleSceneTaskGraphEncoder(
-            output_dim=2048, hidden_size=512, num_graph_tokens=8
+        model.graph_encoder = build_oracle_graph_encoder(
+            variant=args.graph_input_variant, output_dim=2048, hidden_size=512,
+            num_graph_tokens=args.num_graph_tokens,
         )
+        model.graph_fusion = (
+            GraphResidualFusion(2048, dropout_probability=args.graph_dropout_probability)
+            if args.graph_fusion_mode == "residual" else None
+        )
+        if args.graph_fusion_mode == "action_residual":
+            model.action_head.graph_action_residual = ObservationConditionedActionResidual(
+                feature_dim=2048, action_dim=model.action_head.config.action_dim,
+                max_scale=args.action_residual_max_scale,
+            )
+        lora_targets = (
+            inject_action_head_lora(
+                model.action_head, rank=args.lora_rank, alpha=args.lora_alpha,
+                dropout=args.lora_dropout,
+            ) if args.lora_rank > 0 else []
+        )
+        if args.graph_fusion_mode in {"residual", "action_residual"} and hasattr(model.graph_encoder, "output_gate_enabled"):
+            model.graph_encoder.output_gate_enabled = False
+        model.config.oracle_graph_cfg = {
+            "graph_input_variant": args.graph_input_variant,
+            "hidden_size": 512, "num_graph_tokens": model.graph_encoder.num_graph_tokens,
+            "output_dim": 2048, "graph_fusion_mode": args.graph_fusion_mode,
+            "graph_dropout_probability": args.graph_dropout_probability,
+            "action_residual_max_scale": args.action_residual_max_scale,
+            "lora_rank": args.lora_rank, "lora_alpha": args.lora_alpha,
+            "lora_dropout": args.lora_dropout, "lora_scope": "action_head_attention",
+        }
+        if args.freeze_base_model:
+            model.requires_grad_(False)
+            model.graph_encoder.requires_grad_(True)
+            if hasattr(model.action_head, "graph_action_residual"):
+                model.action_head.graph_action_residual.requires_grad_(True)
+            for module in model.modules():
+                if isinstance(module, LoRALinear):
+                    module.lora_A.requires_grad_(True)
+                    module.lora_B.requires_grad_(True)
+            if model.graph_fusion is not None:
+                model.graph_fusion.requires_grad_(True)
     model.compute_dtype = "bfloat16"
     model.config.compute_dtype = "bfloat16"
 
+    if args.freeze_base_model:
+        original_model_train = model.train
+
+        def _train_adapters_with_frozen_base(module, mode: bool = True):
+            original_model_train(mode)
+            if mode:
+                module.backbone.eval()
+                module.action_head.eval()
+                module.graph_encoder.train(True)
+                if module.graph_fusion is not None:
+                    module.graph_fusion.train(True)
+                if hasattr(module.action_head, "graph_action_residual"):
+                    module.action_head.graph_action_residual.train(True)
+                for child in module.modules():
+                    if isinstance(child, LoRALinear):
+                        child.train(True)
+            return module
+
+        model.train = MethodType(_train_adapters_with_frozen_base, model)
     action_horizon = len(data_config_cls.action_indices)
     if action_horizon != model.action_head.config.action_horizon:
         raise RuntimeError(
@@ -137,10 +228,16 @@ def main() -> None:
         if args.condition == "oracle_current"
         else 0
     )
+    effective_graph_tokens = (
+        model.graph_encoder.num_graph_tokens if args.condition == "oracle_current" else 0
+    )
     print(
         f"FAIR_CONFIG condition={args.condition} seed={args.seed} "
         f"total_params={total:,} trainable_params={trainable:,} graph_params={graph_params:,} "
-        f"dataset_frames={len(dataset):,}"
+        f"dataset_frames={len(dataset):,} graph_tokens={effective_graph_tokens} "
+        f"graph_input_variant={args.graph_input_variant if args.condition == 'oracle_current' else 'none'} "
+        f"graph_fusion_mode={args.graph_fusion_mode} graph_dropout={args.graph_dropout_probability} "
+        f"freeze_base_model={args.freeze_base_model}"
     )
 
     training_args = TrainingArguments(
@@ -164,7 +261,7 @@ def main() -> None:
         lr_scheduler_type="cosine",
         logging_steps=10,
         max_steps=args.max_steps,
-        save_strategy="no" if args.benchmark_only else "steps",
+        save_strategy="no" if (args.benchmark_only or args.save_final_only) else "steps",
         save_steps=args.save_steps,
         save_total_limit=2,
         report_to="tensorboard",
@@ -193,10 +290,14 @@ def main() -> None:
         return wrapped
 
     runner.trainer._wrap_model = MethodType(_wrap_model_static_graph, runner.trainer)
-    if args.benchmark_only:
-        runner.trainer.train()
-    else:
-        runner.train()
+    try:
+        if args.benchmark_only:
+            runner.trainer.train()
+        else:
+            runner.train()
+    finally:
+        if torch.distributed.is_available() and torch.distributed.is_initialized():
+            torch.distributed.destroy_process_group()
 
 
 if __name__ == "__main__":

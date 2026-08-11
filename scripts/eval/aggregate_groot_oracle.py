@@ -15,13 +15,16 @@ def main() -> None:
     parser.add_argument("--viz-dir", type=Path, required=True)
     parser.add_argument("--task", required=True)
     parser.add_argument("--expected-rollouts", type=int, default=50)
+    parser.add_argument(
+        "--models", nargs="+", default=("baseline", "oracle_current")
+    )
     args = parser.parse_args()
     summary = {
         "task": args.task,
         "protocol": "paired unseen-seed target-split closed-loop rollouts",
         "models": {},
     }
-    for condition in ("baseline", "oracle_current"):
+    for condition in args.models:
         rows = []
         candidates = []
         for shard in sorted((args.root / condition).glob("gpu*")):

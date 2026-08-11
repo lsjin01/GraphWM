@@ -21,7 +21,7 @@ sys.path[:0] = [str(PROJECT / "src"), str(ROBOCASA_ROOT), str(ROBOSUITE_ROOT), s
 os.environ.setdefault("MUJOCO_GL", "egl")
 os.environ.setdefault("PYOPENGL_PLATFORM", "egl")
 
-from scripts.test_graph_vla_utility import EDGES, GRAPH_DIM, PREDICATES, TASKS, Policy
+from scripts.eval.test_graph_vla_utility import EDGES, GRAPH_DIM, PREDICATES, TASKS, Policy
 
 
 CAMERAS = [
