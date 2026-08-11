@@ -1,0 +1,472 @@
+diff --git a/diffusion_policy/dataset/lerobot_dataset.py b/diffusion_policy/dataset/lerobot_dataset.py
+index a3edd90..6f147f8 100644
+--- a/diffusion_policy/dataset/lerobot_dataset.py
++++ b/diffusion_policy/dataset/lerobot_dataset.py
+@@ -34,6 +34,7 @@ from robocasa.utils.dataset_registry import DATASET_SOUP_REGISTRY
+
+ from robocasa.utils.groot_utils.groot_dataset import LeRobotSingleDataset, LE_ROBOT_MODALITY_FILENAME, ModalityConfig, LE_ROBOT_EPISODE_FILENAME, LeRobotMixtureDataset
+ import pathlib
++from functools import lru_cache
+
+ def get_modality_keys(dataset_path: pathlib.Path) -> dict[str, list[str]]:
+     """
+@@ -70,6 +71,10 @@ class LerobotDataset(LeRobotSingleDataset, BaseImageDataset):
+             val_ratio=0.0,
+             lang_encoder=None,
+             del_lang_encoder_after_init=True,
++            graph_plan_root=None,
++            graph_max_nodes=24,
++            scene_graph_root=None,
++            scene_node_dim=24,
+         ):
+
+         assert n_obs_steps and n_obs_steps > 0
+@@ -137,6 +142,58 @@ class LerobotDataset(LeRobotSingleDataset, BaseImageDataset):
+         self.action_info = self.shape_meta['action']
+         self.lerobot_action_keys = self.action_info['lerobot_keys']
+         self.action_size = self.action_info['shape'][0]
++        self.graph_plan = None
++        self.graph_mask = None
++        self.graph_adj = None
++        self.scene_graph_root = None
++        self.scene_node_dim = scene_node_dim
++        self.task_name = None
++        if graph_plan_root is not None:
++            graph_root = pathlib.Path(graph_plan_root)
++            candidates = [
++                parent.name for parent in dataset_path.parents
++                if (graph_root / parent.name / "step_emb.npy").is_file()
++            ]
++            if not candidates:
++                raise FileNotFoundError(
++                    f"Cannot infer task graph for dataset {dataset_path} under {graph_root}")
++            self.task_name = candidates[0]
++            task_root = graph_root / self.task_name
++            plan = np.load(task_root / "step_emb.npy").astype(np.float32)
++            if plan.ndim != 2 or len(plan) > graph_max_nodes:
++                raise ValueError(
++                    f"Invalid graph plan shape {plan.shape}; max nodes={graph_max_nodes}")
++            self.graph_plan = np.zeros(
++                (graph_max_nodes, plan.shape[1]), dtype=np.float32)
++            self.graph_mask = np.zeros((graph_max_nodes,), dtype=np.bool_)
++            self.graph_plan[:len(plan)] = plan
++            self.graph_mask[:len(plan)] = True
++            self.graph_adj = np.zeros(
++                (graph_max_nodes, graph_max_nodes), dtype=np.float32)
++            np.fill_diagonal(self.graph_adj[:len(plan), :len(plan)], 1.0)
++            with open(task_root / "steps.json") as stream:
++                steps = json.load(stream)
++            if len(steps) != len(plan):
++                raise ValueError(
++                    f"Task graph metadata and embeddings disagree: {task_root / 'steps.json'}")
++            for index in range(len(plan) - 1):
++                self.graph_adj[index, index + 1] = 1.0
++            for src, src_step in enumerate(steps):
++                for dst, dst_step in enumerate(steps):
++                    if src_step["sub"] == dst_step["sub"]:
++                        self.graph_adj[src, dst] = 1.0
++        if scene_graph_root is not None:
++            scene_root = pathlib.Path(scene_graph_root)
++            if self.task_name is None:
++                candidates = [
++                    parent.name for parent in dataset_path.parents
++                    if (scene_root / parent.name).is_dir()
++                ]
++                if not candidates:
++                    raise FileNotFoundError(
++                        f"Cannot infer scene graph task for dataset {dataset_path}")
++                self.task_name = candidates[0]
++            self.scene_graph_root = scene_root / self.task_name
+
+     @lru_cache(maxsize=32)
+     def _open_decoded_video(self, cache_path: str):
+@@ -160,6 +217,71 @@ class LerobotDataset(LeRobotSingleDataset, BaseImageDataset):
+             return super().get_video(trajectory_id, key, base_index)
+         frames = self._open_decoded_video(cache_path.as_posix())
+         return np.asarray(frames[step_indices])
++
++    @lru_cache(maxsize=1024)
++    def _load_scene_labels(self, trajectory_id: int):
++        path = self.scene_graph_root / f"episode_{int(trajectory_id):06d}.npz"
++        if not path.is_file():
++            return None
++        with np.load(path) as labels:
++            if "scene_nodes" in labels and "scene_adj" in labels:
++                keys = ("scene_nodes", "scene_adj", "future_scene_nodes",
++                        "future_scene_adj", "future_scene_valid", "active_task")
++                return {key: labels[key] for key in keys if key in labels}
++            return {key: labels[key] for key in
++                    ("holding", "moving", "near", "stage", "proprio", "base")}
++
++    def _scene_graph(self, trajectory_id: int, step: int):
++        labels = self._load_scene_labels(int(trajectory_id))
++        if labels is None:
++            return None
++        length_key = "scene_nodes" if "scene_nodes" in labels else "stage"
++        frames = np.arange(step - self.n_obs_steps + 1, step + 1)
++        frames = np.clip(frames, 0, len(labels[length_key]) - 1)
++        future = np.clip(frames + 1, 0, len(labels[length_key]) - 1)
++
++        if "scene_nodes" in labels:
++            nodes = labels["scene_nodes"][frames].astype(np.float32)
++            adjacency = labels["scene_adj"][frames].astype(np.float32)
++            future_nodes = labels.get("future_scene_nodes", labels["scene_nodes"])[frames]
++            future_adj = labels.get("future_scene_adj", labels["scene_adj"])[frames]
++            future_valid = labels.get(
++                "future_scene_valid", np.ones(len(labels[length_key]), np.float32))[frames]
++            active_task = labels.get("active_task")
++            stage = np.zeros((len(frames), 5), dtype=np.float32)
++            if active_task is not None:
++                stage_ids = np.clip(active_task[frames].astype(np.int64), 0, 4)
++                stage = np.eye(5, dtype=np.float32)[stage_ids]
++                stage[active_task[frames] < 0] = 0
++            return (nodes, adjacency, future_nodes.astype(np.float32),
++                    future_adj.astype(np.float32), future_valid.astype(np.float32), stage)
++
++        def build(indices):
++            nodes = np.zeros(
++                (len(indices), 3, self.scene_node_dim), dtype=np.float32)
++            adjacency = np.eye(3, dtype=np.float32)[None].repeat(len(indices), axis=0)
++            nodes[:, 0, 0] = nodes[:, 1, 1] = nodes[:, 2, 2] = 1.0
++            nodes[:, 0, 3:5] = labels["base"][indices]
++            proprio = labels["proprio"][indices]
++            width = min(proprio.shape[-1], self.scene_node_dim - 5)
++            nodes[:, 0, 5:5 + width] = proprio[:, :width]
++            nodes[:, 1, 3] = labels["holding"][indices]
++            nodes[:, 1, 4] = labels["moving"][indices]
++            nodes[:, 1, 5] = labels["stage"][indices] / 64.0
++            nodes[:, 2, 3] = labels["near"][indices] / 64.0
++            linked = np.maximum(
++                labels["holding"][indices] > 0.5,
++                labels["moving"][indices] > 0.5)
++            adjacency[:, 0, 1] = adjacency[:, 1, 0] = linked
++            adjacency[:, 0, 2] = adjacency[:, 2, 0] = 1.0
++            return nodes, adjacency
++
++        nodes, adjacency = build(frames)
++        future_nodes, future_adj = build(future)
++        stage_ids = np.clip(labels["stage"][frames].astype(np.int64), 0, 4)
++        stage = np.eye(5, dtype=np.float32)[stage_ids]
++        return (nodes, adjacency, future_nodes, future_adj,
++                np.ones((len(frames),), dtype=np.float32), stage)
+
+     def _get_lang_embeddings(self):
+         episode_path = self.dataset_path / LE_ROBOT_EPISODE_FILENAME
+@@ -224,6 +346,33 @@ class LerobotDataset(LeRobotSingleDataset, BaseImageDataset):
+                 lang_emb,
+                 (self.n_obs_steps, 1)
+             ).astype(np.float32)
++        if self.graph_plan is not None:
++            obs_dict["graph_plan"] = self.graph_plan
++            obs_dict["graph_mask"] = self.graph_mask
++            obs_dict["graph_adj"] = self.graph_adj
++        if self.scene_graph_root is not None:
++            trajectory_id, step = self.all_steps[idx]
++            graphs = self._scene_graph(trajectory_id, step)
++            if graphs is None:
++                nodes = np.zeros(
++                    (self.n_obs_steps, 3, self.scene_node_dim), dtype=np.float32)
++                adjacency = np.eye(3, dtype=np.float32)[None].repeat(
++                    self.n_obs_steps, axis=0)
++                nodes[:, 0, 0] = nodes[:, 1, 1] = nodes[:, 2, 2] = 1.0
++                adjacency[:, 0, 2] = adjacency[:, 2, 0] = 1.0
++                future_nodes, future_adj = nodes.copy(), adjacency.copy()
++                future_valid = np.zeros((self.n_obs_steps,), dtype=np.float32)
++                stage = np.zeros((self.n_obs_steps, 5), dtype=np.float32)
++            else:
++                (nodes, adjacency, future_nodes, future_adj,
++                 future_valid, stage) = graphs
++            obs_dict.update(
++                scene_nodes=nodes,
++                scene_adj=adjacency,
++                future_scene_nodes=future_nodes,
++                future_scene_adj=future_adj,
++                future_scene_valid=future_valid,
++                graph_stage=stage)
+
+         action_concat = []
+
+@@ -319,6 +468,10 @@ class LerobotCotrainingDataset(LeRobotMixtureDataset, BaseImageDataset):
+             val_ratio=0.0, # validation not implemented yet,
+             ds_weights=None,
+             ds_weights_alpha=0.40,
++            graph_plan_root=None,
++            graph_max_nodes=24,
++            scene_graph_root=None,
++            scene_node_dim=24,
+             metadata_config: dict = {
+             "percentile_mixing_method": "weighted_average",
+         }
+@@ -364,6 +517,10 @@ class LerobotCotrainingDataset(LeRobotMixtureDataset, BaseImageDataset):
+                 val_ratio=val_ratio,
+                 lang_encoder=lang_encoder,
+                 del_lang_encoder_after_init=False,
++                graph_plan_root=graph_plan_root,
++                graph_max_nodes=graph_max_nodes,
++                scene_graph_root=scene_graph_root,
++                scene_node_dim=scene_node_dim,
+             ) for ds_meta in dataset_soup_list
+         ]
+         del lang_encoder
+@@ -479,4 +636,3 @@ class LerobotCotrainingDataset(LeRobotMixtureDataset, BaseImageDataset):
+         for key in self.rgb_keys:
+             normalizer[key] = get_image_range_normalizer()
+         return normalizer
+-
+diff --git a/diffusion_policy/env_runner/robomimic_image_runner.py b/diffusion_policy/env_runner/robomimic_image_runner.py
+index 78b5d36..7be396b 100644
+--- a/diffusion_policy/env_runner/robomimic_image_runner.py
++++ b/diffusion_policy/env_runner/robomimic_image_runner.py
+@@ -213,6 +213,10 @@ class RobomimicImageRunner(BaseImageRunner):
+         env = AsyncVectorEnv(
+             env_fns,
+             dummy_env_fn=dummy_env_fn,
++            # RoboCasa's image wrapper exposes an OrderedDict observation
++            # space. Gym's shared-memory vector backend only supports native
++            # gym.Space containers and fails before the first rollout.
++            shared_memory=False,
+         )
+         # env = SyncVectorEnv(env_fns)
+
+@@ -244,6 +248,12 @@ class RobomimicImageRunner(BaseImageRunner):
+         # allocate data
+         all_video_paths = [None] * n_inits
+         all_rewards = [None] * n_inits
++        viz_trace = os.environ.get("GWM_VIZ_TRACE", "0") == "1"
++        viz_camera_keys = (
++            "robot0_agentview_left_image",
++            "robot0_agentview_right_image",
++            "robot0_eye_in_hand_image",
++        )
+         all_progress = np.zeros(n_inits, dtype=np.int64)
+
+         for chunk_idx in range(n_chunks):
+@@ -274,6 +284,7 @@ class RobomimicImageRunner(BaseImageRunner):
+                 leave=False, mininterval=self.tqdm_interval_sec)
+
+             done = False
++            viz_records = [] if viz_trace else None
+             while not done:
+                 # create obs dict
+                 np_obs_dict = dict(obs)
+@@ -287,9 +298,44 @@ class RobomimicImageRunner(BaseImageRunner):
+                     lambda x: torch.from_numpy(x).to(
+                         device=device))
+
++                if viz_trace:
++                    record = {}
++                    for key in viz_camera_keys:
++                        if key not in np_obs_dict:
++                            continue
++                        image = np_obs_dict[key][0, -1]
++                        if image.ndim == 3 and image.shape[0] in (1, 3, 4):
++                            image = np.moveaxis(image, 0, -1)
++                        if np.issubdtype(image.dtype, np.floating):
++                            image = np.clip(image * 255.0, 0, 255).astype(np.uint8)
++                        record[key] = image
++                    for key in ("scene_nodes", "scene_adj", "graph_stage"):
++                        if key in np_obs_dict:
++                            record[f"gwm_{key}"] = np_obs_dict[key][0, -1].copy()
++                    for key, attr in (
++                        ("gwm_task_nodes", "_runtime_graph_plan"),
++                        ("gwm_task_mask", "_runtime_graph_mask"),
++                        ("gwm_task_adj", "_runtime_graph_adj"),
++                    ):
++                        value = getattr(policy, attr, None)
++                        if value is not None:
++                            record[key] = value.detach().cpu().numpy().copy()
++                    viz_records.append(record)
++
+                 # run policy
+                 with torch.no_grad():
+                     action_dict = policy.predict_action(obs_dict)
++                if viz_trace:
++                    conditioner = getattr(policy, "graph_conditioner", None)
++                    future = getattr(conditioner, "_viz_future_graph", None)
++                    if future is not None:
++                        for key, value in future.items():
++                            viz_records[-1][f"future_{key}"] = value[0].copy()
++                    graph_tokens = getattr(
++                        conditioner, "_viz_graph_tokens", None)
++                    if graph_tokens is not None:
++                        viz_records[-1]["graph_tokens"] = (
++                            graph_tokens[0].copy())
+
+                 # device_transfer
+                 np_action_dict = dict_apply(action_dict,
+@@ -330,6 +376,18 @@ class RobomimicImageRunner(BaseImageRunner):
+             all_video_paths[this_global_slice] = env.render()[this_local_slice]
+             all_rewards[this_global_slice] = env.call('get_attr', 'reward')[this_local_slice]
+             all_progress[this_global_slice] = chunk_progress
++            if viz_trace and this_n_active_envs == 1:
++                trace_dir = pathlib.Path(self.output_dir) / "traces"
++                trace_dir.mkdir(parents=True, exist_ok=True)
++                seed = self.env_seeds[start]
++                payload = {
++                    key: np.stack([frame[key] for frame in viz_records])
++                    for key in viz_records[0]
++                }
++                payload["success"] = np.asarray(
++                    [float(np.max(all_rewards[start]) > 0)], dtype=np.float32)
++                payload["seed"] = np.asarray([seed], dtype=np.int64)
++                np.savez_compressed(trace_dir / f"seed_{seed}.npz", **payload)
+         # clear out video buffer
+         _ = env.reset()
+
+diff --git a/diffusion_policy/gym_util/async_vector_env.py b/diffusion_policy/gym_util/async_vector_env.py
+index 8f7835c..5e20bff 100644
+--- a/diffusion_policy/gym_util/async_vector_env.py
++++ b/diffusion_policy/gym_util/async_vector_env.py
+@@ -186,7 +186,14 @@ class AsyncVectorEnv(VectorEnv):
+         _, successes = zip(*[pipe.recv() for pipe in self.parent_pipes])
+         self._raise_if_errors(successes)
+
+-    def reset_async(self):
++    def reset_async(self, seed=None, options=None):
++        # Gym>=0.26 forwards ``seed`` and ``options`` from VectorEnv.reset.
++        # The original diffusion-policy implementation predates that API.
++        # Preserve deterministic evaluation by applying a supplied seed through
++        # the existing worker seed command before issuing reset. RoboCasa's
++        # per-rollout init function normally seeds each environment explicitly.
++        if seed is not None:
++            self.seed(seed)
+         self._assert_is_running()
+         if self._state != AsyncState.DEFAULT:
+             raise AlreadyPendingCallError(
+@@ -199,7 +206,7 @@ class AsyncVectorEnv(VectorEnv):
+             pipe.send(("reset", None))
+         self._state = AsyncState.WAITING_RESET
+
+-    def reset_wait(self, timeout=None):
++    def reset_wait(self, timeout=None, seed=None, options=None):
+         """
+         Parameters
+         ----------
+@@ -231,7 +238,7 @@ class AsyncVectorEnv(VectorEnv):
+
+         if not self.shared_memory:
+             self.observations = concatenate(
+-                results, self.observations, self.single_observation_space
++                self.single_observation_space, results, self.observations
+             )
+
+         return deepcopy(self.observations) if self.copy else self.observations
+@@ -294,7 +301,7 @@ class AsyncVectorEnv(VectorEnv):
+
+         if not self.shared_memory:
+             self.observations = concatenate(
+-                observations_list, self.observations, self.single_observation_space
++                self.single_observation_space, observations_list, self.observations
+             )
+
+         return (
+@@ -568,6 +575,9 @@ def _worker(index, env_fn, pipe, parent_pipe, shared_memory, error_queue):
+             command, data = pipe.recv()
+             if command == "reset":
+                 observation = env.reset()
++                if (isinstance(observation, tuple) and len(observation) == 2
++                        and isinstance(observation[1], dict)):
++                    observation = observation[0]
+                 pipe.send((observation, True))
+             elif command == "step":
+                 observation, reward, done, info = env.step(data)
+@@ -622,6 +632,9 @@ def _worker_shared_memory(index, env_fn, pipe, parent_pipe, shared_memory, error
+             command, data = pipe.recv()
+             if command == "reset":
+                 observation = env.reset()
++                if (isinstance(observation, tuple) and len(observation) == 2
++                        and isinstance(observation[1], dict)):
++                    observation = observation[0]
+                 write_to_shared_memory(
+                     index, observation, shared_memory, observation_space
+                 )
+@@ -668,4 +681,4 @@ def _worker_shared_memory(index, env_fn, pipe, parent_pipe, shared_memory, error
+         error_queue.put((index,) + sys.exc_info()[:2])
+         pipe.send((None, False))
+     finally:
+-        env.close()
+\ No newline at end of file
++        env.close()
+diff --git a/diffusion_policy/model/common/lr_scheduler.py b/diffusion_policy/model/common/lr_scheduler.py
+index f4c0533..b42a472 100644
+--- a/diffusion_policy/model/common/lr_scheduler.py
++++ b/diffusion_policy/model/common/lr_scheduler.py
+@@ -1,7 +1,7 @@
+-from diffusers.optimization import (
+-    Union, SchedulerType, Optional,
+-    Optimizer, TYPE_TO_SCHEDULER_FUNCTION
+-)
++from typing import Optional, Union
++
++from torch.optim import Optimizer
++from diffusers.optimization import SchedulerType, TYPE_TO_SCHEDULER_FUNCTION
+
+ def get_scheduler(
+     name: Union[str, SchedulerType],
+diff --git a/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py b/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py
+index e573bf5..a036fb1 100644
+--- a/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py
++++ b/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py
+@@ -291,7 +291,12 @@ class TokenGraphConditioner(nn.Module):
+
+         graph_tokens = torch.cat(
+             [active_task, objects, relations, future], dim=1)
+-        conditioned = torch.cat([obs, self.token_out(graph_tokens)], dim=1)
++        projected_graph_tokens = self.token_out(graph_tokens)
++        if __import__("os").environ.get("GWM_VIZ_TRACE", "0") == "1":
++            # Exact token block concatenated to the diffusion condition.
++            self._viz_graph_tokens = (
++                projected_graph_tokens.detach().cpu().numpy())
++        conditioned = torch.cat([obs, projected_graph_tokens], dim=1)
+
+         future_loss = obs.new_zeros(())
+         if self.use_world_model and future_scene_nodes is not None:
+diff --git a/eval_robocasa.py b/eval_robocasa.py
+index 414d881..ec3ff7a 100644
+--- a/eval_robocasa.py
++++ b/eval_robocasa.py
+@@ -19,6 +19,7 @@ import pathlib
+ import argparse
+ import hydra
+ import torch
++import numpy as np
+ import dill
+ import wandb
+ import json
+@@ -113,6 +114,29 @@ def eval_task(checkpoint, base_output_dir, device, task, num_rollouts, num_envs,
+     # partially restored EMA module.
+     if cfg.training.use_ema and not allow_legacy:
+         policy = workspace.ema_model
++
++    graph_cfg = cfg.policy.get("graph_conditioning", {})
++    if graph_cfg.get("enabled", False):
++        graph_root = pathlib.Path(cfg.task.dataset.graph_plan_root)
++        graph_path = graph_root / task / "step_emb.npy"
++        steps_path = graph_root / task / "steps.json"
++        if not graph_path.is_file() or not steps_path.is_file():
++            raise FileNotFoundError(
++                f"Missing runtime task graph for {task}: {graph_path}")
++        plan = np.load(graph_path).astype(np.float32)
++        with open(steps_path) as stream:
++            steps = json.load(stream)
++        if len(steps) != len(plan):
++            raise ValueError(
++                f"Task graph metadata and embeddings disagree: {steps_path}")
++        adjacency = np.eye(len(plan), dtype=np.float32)
++        for index in range(len(plan) - 1):
++            adjacency[index, index + 1] = 1.0
++        for src, src_step in enumerate(steps):
++            for dst, dst_step in enumerate(steps):
++                if src_step["sub"] == dst_step["sub"]:
++                    adjacency[src, dst] = 1.0
++        policy.set_task_graph(plan, adjacency=adjacency)
+
+     device = torch.device(device)
+     policy.to(device)
+@@ -187,4 +211,4 @@ def main():
+             args.base_seed, args.max_tries, args.allow_legacy)
+
+ if __name__ == '__main__':
+-    main()
+\ No newline at end of file
++    main()

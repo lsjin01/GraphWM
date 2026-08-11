@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="/data1/miplab/sjLee"
-PYTHON="${ROOT}/envs/graphmem/bin/python"
-ROBOCASA="${ROOT}/robocasa365/code/robocasa"
-ROBOSUITE="${ROOT}/robocasa365/code/robosuite"
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/lib/paths.sh"
+PYTHON="${GWM_PYTHON}"
+ROBOCASA="${ROBOCASA_ROOT}"
+ROBOSUITE="${ROBOSUITE_ROOT}"
 
 export PYTHONPATH="${ROBOCASA}:${ROBOSUITE}${PYTHONPATH:+:${PYTHONPATH}}"
 

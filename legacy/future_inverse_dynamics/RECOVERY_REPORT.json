@@ -1,0 +1,3021 @@
+{
+  "patches": 187,
+  "operations": [
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/README.md",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/pyproject.toml",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/.gitignore",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/configs/base.yaml",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/design.md",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/__init__.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/__init__.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/batch.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/__init__.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/encoder.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/future_model.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/inverse_dynamics.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/policy.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/training/__init__.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/training/losses.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/eval/__init__.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/eval/consistency.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/smoke_forward.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_smoke.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_stage1_inverse_dynamics.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_stage2_future_model.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:22:55.387Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 321,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_stage3_predicted_future_id.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T04:23:22.459Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 337,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/_bootstrap.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-09T04:23:22.459Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 337,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/smoke_forward.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-09T04:23:22.459Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 337,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_stage1_inverse_dynamics.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T04:23:22.459Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 337,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_stage2_future_model.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T04:23:22.459Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 337,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_stage3_predicted_future_id.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T04:23:22.459Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 337,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/conftest.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T06:26:09.180Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 404,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/README.md",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:26:09.180Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 404,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/design.md",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:26:09.180Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 404,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/configs/base.yaml",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:26:09.180Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 404,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/experiment_plan.md",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T06:26:09.180Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 404,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/baselines.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T06:26:09.180Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 404,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/__init__.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:26:09.180Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 404,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/inverse_dynamics.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:26:09.180Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 404,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/policy.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:26:09.180Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 404,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/training/losses.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:26:09.180Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 404,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/smoke_forward.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:26:09.180Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 404,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_stage1_inverse_dynamics.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:26:09.180Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 404,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_exp1_direct_bc.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T06:26:09.180Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 404,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/eval_exp3_sanity_checks.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T06:26:09.180Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 404,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_smoke.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/batch.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/normalization.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/__init__.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/baselines.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/inverse_dynamics.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/transformer_id.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/__init__.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/policy.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/configs/dit_id.yaml",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/configs/base.yaml",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/smoke_forward.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_exp1_direct_bc.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/eval_exp3_sanity_checks.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_stage1_inverse_dynamics.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_stage2_future_model.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_stage3_predicted_future_id.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:03.612Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 461,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_smoke.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:24.947Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 468,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/README.md",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:24.947Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 468,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/experiment_plan.md",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:32:24.947Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 468,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/design.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-09T06:35:23.198Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 548,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/calvin_window.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T06:35:23.198Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 548,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/__init__.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:35:23.198Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 548,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/inspect_calvin_windows.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-09T06:35:23.198Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 548,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/compute_action_stats.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-09T06:36:28.291Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 562,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/training/metrics.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-09T06:36:28.291Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 562,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/training/__init__.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:36:28.291Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 562,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_calvin_inverse_dynamics.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T06:37:49.627Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 579,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/debug_run_001.md",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-09T06:46:30.517Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 619,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_calvin_inverse_dynamics.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:46:30.517Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 619,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/compare_calvin_id_results.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T06:46:30.517Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 619,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/run_h8_direct_vs_oracle.sh",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T06:46:30.517Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 619,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/README.md",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:46:30.517Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 619,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/experiment_plan.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-09T06:47:13.865Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 635,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_calvin_inverse_dynamics.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T06:48:00.135Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 646,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/runbook.md",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T07:05:07.676Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 770,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_calvin_inverse_dynamics.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T07:05:30.765Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 774,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/compare_calvin_id_results.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T07:05:54.816Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 783,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/compare_calvin_id_results.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T07:06:05.842Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 789,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/run_h8_direct_vs_oracle.sh",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T07:06:19.509Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 804,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/compare_calvin_id_results.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T07:33:27.523Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1101,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/latent_cache.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T07:33:31.699Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1105,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/__init__.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T07:33:51.957Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1109,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/precompute_calvin_latents.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T07:34:33.722Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1116,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_cached_inverse_dynamics.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T07:34:46.327Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1123,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/run_h8_cached_sanity.sh",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T07:35:49.062Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1148,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/latent_cache.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T07:39:30.971Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1198,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/calvin_window.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T07:39:36.114Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1202,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/precompute_calvin_latents.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T07:39:48.593Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1208,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/run_h8_task_end_cached_sanity.sh",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T07:40:19.772Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1227,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/calvin_window.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T07:40:23.070Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1231,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/precompute_calvin_latents.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T07:44:32.814Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1288,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/run_fixed_horizon_cached_sweep.sh",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T07:48:17.651Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1357,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/precompute_calvin_latents.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T07:52:53.459Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1407,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/run_fixed_horizon_cached_sweep.sh",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T08:12:21.619Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1533,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/precompute_calvin_latents.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T08:58:07.649Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1745,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/calvin_window.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T08:58:13.123Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1751,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/precompute_calvin_latents.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T08:58:19.102Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1757,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/latent_cache.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T08:58:32.940Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 1763,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_cached_inverse_dynamics.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T10:39:37.861Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 2152,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/outputs/calvin_id_full_fixed_horizon_sweep/summary.md",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-09T14:31:26.462Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 2200,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/transformer_id.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T14:31:46.369Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 2206,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_cached_inverse_dynamics.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T14:31:54.656Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 2213,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_cached_inverse_dynamics.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T14:32:36.950Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 2246,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_cached_inverse_dynamics.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T14:33:07.790Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 2260,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_cached_inverse_dynamics.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-09T14:49:55.377Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 2345,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/outputs/calvin_id_transformer_sweep/summary.md",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-09T15:17:23.391Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 2439,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_cached_future_model.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-09T15:20:20.860Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-09T13-05-10-019f450d-0cc1-7803-82ac-4b0cda79e11a.jsonl",
+      "line": 2477,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/outputs/calvin_future_model_h16/summary.md",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-10T03:08:54.480Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-10T11-22-08-019f49d5-12fe-7270-80ba-661a35a3ea4d.jsonl",
+      "line": 200,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/rollout_predicted_future_id.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-10T03:11:12.190Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-10T11-22-08-019f49d5-12fe-7270-80ba-661a35a3ea4d.jsonl",
+      "line": 247,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/rollout_predicted_future_id.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-10T03:11:44.343Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-10T11-22-08-019f49d5-12fe-7270-80ba-661a35a3ea4d.jsonl",
+      "line": 253,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/rollout_predicted_future_id.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-10T04:03:30.479Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-10T11-22-08-019f49d5-12fe-7270-80ba-661a35a3ea4d.jsonl",
+      "line": 463,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/outputs/palm_seer_baseline/summary.md",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-10T05:16:05.901Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-10T11-22-08-019f49d5-12fe-7270-80ba-661a35a3ea4d.jsonl",
+      "line": 677,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/outputs/palm_seer_fid_experiments/README.md",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-10T05:16:05.901Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-10T11-22-08-019f49d5-12fe-7270-80ba-661a35a3ea4d.jsonl",
+      "line": 677,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/outputs/palm_seer_fid_experiments/palm_variant_comparison.md",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-10T05:16:05.901Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-10T11-22-08-019f49d5-12fe-7270-80ba-661a35a3ea4d.jsonl",
+      "line": 677,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/outputs/palm_seer_fid_experiments/scripts/eval_palm_to_fid_logs.sh",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-10T05:18:13.248Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-10T11-22-08-019f49d5-12fe-7270-80ba-661a35a3ea4d.jsonl",
+      "line": 718,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/outputs/palm_seer_fid_experiments/experiment_plan.md",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-10T05:18:39.602Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-10T11-22-08-019f49d5-12fe-7270-80ba-661a35a3ea4d.jsonl",
+      "line": 732,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/outputs/palm_seer_fid_experiments/README.md",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-10T06:26:39.204Z",
+      "log": "/home/ubuntu/.codex/archived_sessions/rollout-2026-07-10T11-22-08-019f49d5-12fe-7270-80ba-661a35a3ea4d.jsonl",
+      "line": 771,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/outputs/palm_seer_fid_experiments/experiment_plan.md",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:22:14.319Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 91,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/.gitignore",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:23:58.253Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 122,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/__init__.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-20T06:23:58.253Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 122,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/settings.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-20T06:23:58.253Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 122,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/__init__.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-20T06:23:58.253Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 122,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/models/__init__.py",
+      "ok": true,
+      "reason": "added"
+    },
+    {
+      "timestamp": "2026-07-20T06:23:58.253Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 122,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/__init__.py",
+      "ok": true,
+      "reason": "added"
+    },
+    {
+      "timestamp": "2026-07-20T06:23:58.253Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 122,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/__init__.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-20T06:23:58.253Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 122,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/visualization/__init__.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-20T06:23:58.253Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 122,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/.gitignore",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:24:28.894Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 127,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/.gitignore",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:24:28.894Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 127,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/graph_seer.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:24:28.894Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 127,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/models/graph_seer_core.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:24:28.894Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 127,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/graph_memory.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:25:19.130Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 132,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/sequence_dataset.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-20T06:25:19.130Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 132,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/graph_seer.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:25:19.130Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 132,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/models/graph_seer_core.py",
+      "ok": true,
+      "reason": "deleted"
+    },
+    {
+      "timestamp": "2026-07-20T06:26:10.168Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 145,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/policies/graphseer_policy.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:26:10.168Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 145,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/policies/graphseer_policy.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:26:10.168Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 145,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/policies/bc_single_policy.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:26:10.168Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 145,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/visualization/animate_unseen.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:26:42.423Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 154,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/graph_seer.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:26:42.423Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 154,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/behavior_cloning.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:26:42.423Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 154,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/build_graphs.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:26:42.423Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 154,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/extract_dataset.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:26:42.423Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 154,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/extract_features.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:27:17.537Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 163,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/visualization/animate_graphs.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:27:17.537Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 163,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/visualization/draw_graphs.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:27:17.537Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 163,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/visualization/annotate_videos.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:27:52.238Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 168,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/README.md",
+      "ok": true,
+      "reason": "deleted"
+    },
+    {
+      "timestamp": "2026-07-20T06:27:52.238Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 168,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/README.md",
+      "ok": true,
+      "reason": "added"
+    },
+    {
+      "timestamp": "2026-07-20T06:28:14.028Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 175,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/pyproject.toml",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:28:14.028Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 175,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/make_step_labels.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:28:14.028Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 175,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/docs/RESEARCH_NOTES.md",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:28:53.114Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 192,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_robocasa_graph.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-20T06:29:24.640Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 201,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/make_step_labels.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:29:24.640Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 201,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/extract_features.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:29:24.640Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 201,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/extract_actions.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:29:24.640Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 201,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/embed_steps.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:29:24.640Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 201,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/extract_episodes.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:29:24.640Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 201,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/download_all.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:29:24.640Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 201,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/extract_dataset.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:29:24.640Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 201,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/visualization/animate_unseen.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:29:24.640Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 201,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/evaluate.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:29:56.100Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 210,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/graph_seer.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:29:56.100Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 210,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/policies/graphseer_policy.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:30:17.632Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 219,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/models/__init__.py",
+      "ok": true,
+      "reason": "deleted"
+    },
+    {
+      "timestamp": "2026-07-20T06:30:17.632Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 219,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:31:52.203Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 244,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/settings.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:31:52.203Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 244,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/extract_dataset.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:31:52.203Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 244,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/build_graphs.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:31:52.203Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 244,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/__init__.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:31:52.203Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 244,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/__init__.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:31:52.203Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 244,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/sequence_dataset.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:31:52.203Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 244,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/__init__.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:31:52.203Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 244,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/__init__.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:31:52.203Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 244,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/visualization/__init__.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:31:52.203Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 244,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_robocasa_graph.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:32:58.377Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 271,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/behavior_cloning.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:36:10.248Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 318,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/task_graph.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-20T06:36:10.248Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 318,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/__init__.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:36:10.248Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 318,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_cached_future_model.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:36:10.248Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 318,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_smoke.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:36:36.373Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 326,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/task_graph.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-20T06:36:36.373Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 326,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/__init__.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:37:03.050Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 331,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_cached_future_model.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:37:03.050Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 331,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_smoke.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:37:18.076Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 336,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_cached_future_model.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:38:47.474Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 361,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/task_graph.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:38:47.474Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 361,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/latent_cache.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:38:47.474Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 361,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/__init__.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:38:47.474Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 361,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_cached_future_model.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:38:47.474Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 361,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_cached_inverse_dynamics.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:38:47.474Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 361,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_smoke.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:39:27.641Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 375,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/latent_cache.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:40:07.379Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 383,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_smoke.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:40:07.379Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 383,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/experiment_plan.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:40:40.513Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 394,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_cached_future_model.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:40:40.513Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 394,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_cached_inverse_dynamics.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:41:09.465Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 399,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/encoder.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:41:09.465Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 399,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/__init__.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:41:09.465Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 399,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/precompute_calvin_latents.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:41:09.465Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 399,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/experiment_plan.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:43:46.098Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 443,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/calvin_window.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:43:46.098Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 443,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/precompute_calvin_latents.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:43:46.098Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 443,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/experiment_plan.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:44:29.077Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 456,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/eval_predicted_future_id.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:44:29.077Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 456,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/rollout_predicted_future_id.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:44:47.130Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 467,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/eval_predicted_future_id.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:45:01.618Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 471,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/rollout_predicted_future_id.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:45:55.947Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 485,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/data/calvin_window.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:45:55.947Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 485,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/eval_predicted_future_id.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:45:55.947Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 485,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/rollout_predicted_future_id.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:46:49.648Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 497,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/task_graph.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:46:49.648Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 497,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/models/__init__.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:46:49.648Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 497,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/train_cached_future_model.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:46:49.648Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 497,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_smoke.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:46:49.648Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 497,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/experiment_plan.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:47:38.802Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 504,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/summarize_calvin_paper.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-20T06:49:28.532Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 533,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/rollout_predicted_future_id.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:52:01.464Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 578,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/graph_seer.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:52:01.464Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 578,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/policies/graphseer_policy.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:52:01.464Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 578,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:52:01.464Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 578,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/docs/RESEARCH_NOTES.md",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:52:13.199Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 583,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_robocasa_graph.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:53:02.174Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 594,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/perception.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-20T06:53:02.174Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 594,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/settings.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:53:02.174Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 594,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/policies/graphseer_policy.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:53:02.174Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 594,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/policies/bc_single_policy.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:54:17.543Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 615,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/sequence_dataset.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:54:17.543Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 615,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/graph_seer.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:54:17.543Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 615,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/policies/bc_single_policy.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:55:23.100Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 634,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/evaluate.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:55:23.100Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 634,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/summarize_results.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-20T06:55:23.100Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 634,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/README.md",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:55:36.042Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 639,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_robocasa_graph.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T06:56:14.238Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 656,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/settings.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T06:56:14.238Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 656,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/policies/graphseer_policy.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T06:56:19.728Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 661,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T07:01:14.583Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 723,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/behavior_cloning.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T07:01:14.583Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 723,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_robocasa_graph.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T07:02:32.461Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 750,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/settings.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T07:02:32.461Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 750,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/data/sequence_dataset.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T07:02:32.461Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 750,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/evaluate.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T07:02:32.461Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 750,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_robocasa_graph.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T07:03:10.412Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 763,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/graph_memory.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T07:03:10.412Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 763,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/docs/RESEARCH_NOTES.md",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T07:03:16.588Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 768,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/docs/RESEARCH_NOTES.md",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T07:03:48.092Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 775,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/graph_seer.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T07:03:48.092Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 775,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/policies/graphseer_policy.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T07:04:37.020Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 788,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/graph_seer.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T07:04:37.020Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 788,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T07:04:37.020Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 788,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/experiment_plan.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T07:12:59.665Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 923,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/docs/RESEARCH_NOTES.md",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T07:21:25.898Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1074,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/docs/RESEARCH_NOTES.md",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T07:35:11.543Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1195,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/docs/RESEARCH_NOTES.md",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T07:36:43.706Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1217,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/paper/graph_world_diffusion.tex",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-20T07:36:43.706Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1217,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/paper/EXPERIMENT_CHECKLIST.md",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-20T07:37:25.183Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1230,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/paper/graph_world_diffusion.tex",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T07:37:25.183Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1230,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/paper/EXPERIMENT_CHECKLIST.md",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T08:28:47.499Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1525,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/.gitignore",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T08:29:57.500Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1536,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/README.md",
+      "ok": true,
+      "reason": "deleted"
+    },
+    {
+      "timestamp": "2026-07-20T08:29:57.500Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1536,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/README.md",
+      "ok": true,
+      "reason": "added"
+    },
+    {
+      "timestamp": "2026-07-20T08:29:57.500Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1536,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/README.md",
+      "ok": true,
+      "reason": "deleted"
+    },
+    {
+      "timestamp": "2026-07-20T08:29:57.500Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1536,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/README.md",
+      "ok": true,
+      "reason": "added"
+    },
+    {
+      "timestamp": "2026-07-20T08:30:35.838Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1541,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/runbook.md",
+      "ok": true,
+      "reason": "deleted"
+    },
+    {
+      "timestamp": "2026-07-20T08:30:35.838Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1541,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/runbook.md",
+      "ok": true,
+      "reason": "added"
+    },
+    {
+      "timestamp": "2026-07-20T08:30:35.838Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1541,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/experiment_plan.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T08:31:33.863Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1567,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T08:31:33.863Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1567,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/runbook.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T08:31:33.863Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1567,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:22:05.195Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1988,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:22:05.195Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1988,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:22:11.471Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 1993,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:25:07.357Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2040,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/settings.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:25:07.357Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2040,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:25:07.357Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2040,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:25:07.357Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2040,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/runbook.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:25:07.357Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2040,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/docs/RESEARCH_NOTES.md",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:26:00.899Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2059,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/settings.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:26:00.899Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2059,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/.gitignore",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:26:19.742Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2072,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/runbook.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:33:46.360Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2193,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/.gitignore",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:33:46.360Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2193,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/.gitmodules",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-20T10:34:52.561Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2215,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/legacy/__init__.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-20T10:34:52.561Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2215,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_robocasa_graph.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T10:34:52.561Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2215,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/policies/bc_single_policy.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:34:52.561Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2215,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/policies/graphseer_policy.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:34:52.561Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2215,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/visualization/animate_unseen.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:34:52.561Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2215,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/legacy/graph_memory.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:34:52.561Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2215,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/legacy/graph_seer.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:34:52.561Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2215,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/docs/RESEARCH_NOTES.md",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:35:37.197Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2224,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/pyproject.toml",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T10:35:37.197Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2224,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/src/fid/cli.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-20T10:35:37.197Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2224,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/conftest.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T10:35:37.197Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2224,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_graphworld_dp.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-20T10:35:58.702Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2229,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/training/__init__.py",
+      "ok": true,
+      "reason": "deleted"
+    },
+    {
+      "timestamp": "2026-07-20T10:35:58.702Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2229,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/config/task/robocasa/ft_composite_seen_baseline.yaml",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:35:58.702Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2229,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/config/task/robocasa/ft_composite_unseen_baseline.yaml",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:38:47.446Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2272,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:38:47.446Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2272,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:38:47.446Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2272,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/runbook.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:39:11.241Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2276,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/README.md",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T10:39:11.241Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2276,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/README.md",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T10:39:21.984Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2280,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/runbook.md",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T10:43:47.077Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2352,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/preprocess/__init__.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-20T10:43:47.077Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2352,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/preprocess/calvin/__init__.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-20T10:43:47.077Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2352,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/preprocess/robocasa365/extract_dataset.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:43:47.077Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2352,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/preprocess/robocasa365/extract_features.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:43:47.077Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2352,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_robocasa_graph.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T10:43:47.077Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2352,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/legacy/graph_seer.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:43:47.077Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2352,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/evaluation/rc365_eval/policies/graphseer_policy.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:43:47.077Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2352,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/visualization/animate_unseen.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:44:07.670Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2361,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/visualization/animate_unseen.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:44:07.670Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2361,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/run_h8_direct_vs_oracle.sh",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T10:44:07.670Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2361,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/run_fixed_horizon_cached_sweep.sh",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T10:44:07.670Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2361,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/run_h8_task_end_cached_sanity.sh",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T10:44:07.670Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2361,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/scripts/run_h8_cached_sanity.sh",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T10:44:07.670Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2361,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/experiment_plan.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:44:07.670Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2361,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/docs/RESEARCH_NOTES.md",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:45:01.807Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2370,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/preprocess/calvin/compute_action_stats.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:45:01.807Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2370,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/preprocess/calvin/inspect_calvin_windows.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:45:01.807Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2370,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/preprocess/calvin/precompute_calvin_latents.py",
+      "ok": false,
+      "reason": "missing"
+    },
+    {
+      "timestamp": "2026-07-20T10:45:01.807Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2370,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/pyproject.toml",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T10:45:01.807Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2370,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:45:01.807Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2370,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T10:45:01.807Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2370,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/preprocess/README.md",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-20T10:50:34.869Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2415,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T12:28:53.406Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2798,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/model/flow_matching/__init__.py",
+      "ok": true,
+      "reason": "added"
+    },
+    {
+      "timestamp": "2026-07-20T12:28:53.406Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2798,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/model/flow_matching/rectified_flow.py",
+      "ok": true,
+      "reason": "added"
+    },
+    {
+      "timestamp": "2026-07-20T12:28:53.406Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2798,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/policy/flow_matching_transformer_hybrid_image_policy.py",
+      "ok": true,
+      "reason": "added"
+    },
+    {
+      "timestamp": "2026-07-20T12:28:53.406Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2798,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/config/train_flow_matching_transformer_hybrid_workspace.yaml",
+      "ok": true,
+      "reason": "added"
+    },
+    {
+      "timestamp": "2026-07-20T12:28:53.406Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2798,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/tests/test_flow_matching.py",
+      "ok": true,
+      "reason": "already"
+    },
+    {
+      "timestamp": "2026-07-20T12:30:28.874Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2829,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-20T12:30:28.874Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2829,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/config/train_flow_matching_transformer_hybrid_workspace.yaml",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T12:30:28.874Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2829,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/policy/flow_matching_transformer_hybrid_image_policy.py",
+      "ok": true,
+      "reason": "deleted"
+    },
+    {
+      "timestamp": "2026-07-20T12:30:49.691Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2834,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/README.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-20T12:30:49.691Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 2834,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/docs/runbook.md",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-21T10:23:14.317Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 3477,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/visualization/compare_seen_splits.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-21T10:23:50.325Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 3494,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/visualization/compare_seen_splits.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-21T10:30:41.078Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 3532,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/visualization/export_raw_seen_examples.py",
+      "ok": false,
+      "reason": "add-exists"
+    },
+    {
+      "timestamp": "2026-07-21T10:30:55.783Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/20/rollout-2026-07-20T15-16-05-019f7e2a-da5b-7010-84f8-ac963fbb3648.jsonl",
+      "line": 3540,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/visualization/export_raw_seen_examples.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-28T07:06:45.125Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 7428,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/dataset/lerobot_dataset.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-28T07:06:52.761Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 7433,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/dataset/lerobot_dataset.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-28T07:09:01.851Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 7464,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-28T07:11:28.183Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 7519,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-28T07:12:15.362Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 7540,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/eval_robocasa.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-28T07:15:40.642Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 7613,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/workspace/train_diffusion_transformer_hybrid_workspace.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-28T07:33:20.918Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 7693,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/dataset/lerobot_dataset.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-28T10:57:30.197Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 7787,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/dataset/lerobot_dataset.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-29T03:49:57.182Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8011,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/env/robomimic/robomimic_image_wrapper.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-29T03:49:57.182Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8011,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-29T03:50:11.248Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8016,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/env_runner/robomimic_image_runner.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-29T03:50:37.509Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8021,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/env_runner/robomimic_image_runner.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-29T03:50:37.509Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8021,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/eval_robocasa.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-29T04:09:33.295Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8145,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/eval_robocasa.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-29T04:10:58.981Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8168,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/eval_robocasa.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-29T04:13:37.705Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8194,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/env/robomimic/robomimic_image_wrapper.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-07-31T05:29:31.679Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8698,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-31T05:29:44.228Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8703,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-31T05:30:17.209Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8717,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/config/train_diffusion_transformer_hybrid_workspace.yaml",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-31T07:47:00.900Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8941,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/dataset/lerobot_dataset.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-31T07:47:47.417Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8946,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-31T07:48:02.846Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8951,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-31T07:48:13.287Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8960,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-31T07:48:33.026Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8966,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-31T07:48:53.343Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8971,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/policy/diffusion_transformer_hybrid_image_policy.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-07-31T07:49:04.725Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 8976,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/config/train_diffusion_transformer_hybrid_workspace.yaml",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-08-01T12:42:44.695Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 10768,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/eval_robocasa.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-08-01T12:44:24.160Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 10791,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/eval_robocasa.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-08-01T12:45:22.140Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 10807,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/eval_robocasa.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-08-01T12:50:11.546Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 10866,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/eval_robocasa.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-08-02T02:27:59.679Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 11340,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/workspace/train_diffusion_transformer_hybrid_workspace.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-08-02T02:31:39.917Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 11424,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/workspace/train_diffusion_transformer_hybrid_workspace.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-08-02T05:00:09.982Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 11837,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/dataset/lerobot_dataset.py",
+      "ok": false,
+      "reason": "context-miss"
+    },
+    {
+      "timestamp": "2026-08-02T05:53:26.774Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 12208,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/workspace/train_diffusion_transformer_hybrid_workspace.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-08-02T06:38:32.503Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 12545,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/dataset/lerobot_dataset.py",
+      "ok": true,
+      "reason": "ok"
+    },
+    {
+      "timestamp": "2026-08-02T06:40:48.821Z",
+      "log": "/home/ubuntu/.codex/sessions/2026/07/27/rollout-2026-07-27T14-08-55-019fa1f9-df51-7001-af02-0ef1b832732a.jsonl",
+      "line": 12597,
+      "path": "/data1/miplab/sjLee/future_inverse_dynamics/robocasa_graph/diffusion_policy/diffusion_policy/dataset/lerobot_dataset.py",
+      "ok": false,
+      "reason": "context-miss"
+    }
+  ]
+}

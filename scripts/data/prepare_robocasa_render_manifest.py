@@ -5,20 +5,24 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shlex
+import sys
 from pathlib import Path
 
 
 def main() -> None:
+    root = Path(__file__).resolve().parents[2]
+    data_root = Path(os.environ.get("ROBOCASA_DATA_ROOT", "/dataset/robocasa365"))
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--output-root", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
-    parser.add_argument("--python", default="/data1/miplab/sjLee/envs/graphmem/bin/python")
+    parser.add_argument("--python", default=sys.executable)
     parser.add_argument(
         "--robocasa-root",
         type=Path,
-        default=Path("/data1/miplab/sjLee/future_inverse_dynamics/third_party/robocasa"),
+        default=Path(os.environ.get("ROBOCASA_ROOT", data_root / "code" / "robocasa")),
     )
     parser.add_argument("--backend", choices=("egl", "osmesa"), default="egl")
     parser.add_argument("--width", type=int, default=512)
@@ -43,7 +47,7 @@ def main() -> None:
     if args.limit is not None:
         episodes = episodes[: args.limit]
 
-    script = Path(__file__).with_name("replay_robocasa_episode.py").resolve()
+    script = root / "scripts" / "graph" / "replay_robocasa_episode.py"
     jobs = []
     for episode in episodes:
         stem = f"episode_{episode:06d}"

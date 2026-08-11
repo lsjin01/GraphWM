@@ -1,0 +1,152 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\title{Graph-Conditioned Latent World Models for Long-Horizon Robot Manipulation}
+\author{Anonymous Authors}
+\date{}
+
+\newcommand{\method}{GraphWorld-DP}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Long-horizon household manipulation requires a policy to retain task progress,
+reason over ordered subgoals, and anticipate the consequences of its actions.
+We introduce \method, a graph-conditioned diffusion policy with a latent world
+model. A language instruction is decomposed into an ordered task graph. The
+current visual observation attends to graph nodes after local message passing,
+and a latent dynamics model predicts the next observation representation. Both
+the graph context and predicted future condition action diffusion at deployment.
+We evaluate on the official RoboCasa365 composite-seen and composite-unseen
+splits and on CALVIN long-horizon sequences. [Closed-loop results pending.]
+\end{abstract}
+
+\section{Introduction}
+Behavior-cloning policies can produce locally plausible actions while losing
+track of long-horizon progress. A task instruction alone does not explicitly
+represent completed, current, and remaining subgoals. Conversely, world models
+without structured goals may predict visually likely futures that are
+irrelevant to task completion. This work combines an ordered task graph with a
+latent future predictor inside a strong pretrained action-diffusion backbone.
+
+Our intended contributions are: (1) a task-graph adapter that preserves a
+pretrained diffusion policy at initialization; (2) a graph-conditioned latent
+world model whose prediction directly conditions action generation; and (3) a
+closed-loop evaluation protocol with capacity-matched graph controls and
+official task splits. Contributions (1)--(2) are implemented; contribution (3)
+must be supported by the experiments specified in Sec.~\ref{sec:experiments}
+before submission.
+
+\section{Method}
+Let $o_{t-k:t}$ be the observation history, $l$ the instruction, and
+$a_{t:t+H}$ an action chunk. A top-down decomposition maps $l$ to an ordered
+task graph $G=(V,E)$ with node text embeddings $v_i\in\mathbb{R}^{384}$ and
+chain edges between adjacent steps. The visual policy encoder produces
+$z_t=f_\theta(o_t)$.
+
+\paragraph{Task-graph encoding.}
+We add learned order embeddings $p_i$ and perform local message passing,
+\begin{align}
+h_i^0 &= W_v v_i + p_i,\\
+h_i &= \mathrm{LN}\left(h_i^0 +
+  \mathrm{MLP}\left([h_i^0,\tfrac{1}{2}(h_{i-1}^0+h_{i+1}^0)]\right)\right).
+\end{align}
+The observation queries graph nodes through multi-head attention,
+$c_t=\mathrm{MHA}(W_qz_t,H,H)$. A zero-initialized scalar gate gives
+$\tilde z_t=z_t+\tanh(\alpha)W_oc_t$, exactly recovering the pretrained policy
+at initialization.
+
+\paragraph{Graph-conditioned latent world model.}
+The dynamics head predicts the next observation latent,
+\begin{align}
+\hat z_{t+1} &= z_t + f_\phi([z_t,c_t]),\\
+\mathcal{L}_{\mathrm{WM}} &=
+  \mathrm{SmoothL1}(\hat z_{t+1},\mathrm{sg}[z_{t+1}]).
+\end{align}
+Its future prediction is not auxiliary-only: action diffusion receives
+$\bar z_t=\tilde z_t+\tanh(\beta)(\hat z_{t+1}-z_t)$ during both training and
+deployment. The stop-gradient target prevents the dynamics loss from changing
+the visual representation merely to make prediction easy.
+
+\paragraph{Action diffusion objective.}
+For diffusion timestep $s$, noise $\epsilon$, and noised action chunk $a^s$,
+the policy predicts $\epsilon_\psi(a^s,s\mid\bar z_{t-k:t},l)$. The joint loss is
+\begin{equation}
+\mathcal{L}=\mathbb{E}\|\epsilon-\epsilon_\psi(\cdot)\|_2^2
++\lambda_{\mathrm{WM}}\mathcal{L}_{\mathrm{WM}},
+\end{equation}
+with $\lambda_{\mathrm{WM}}=0.1$ by default.
+
+\section{Experiments}\label{sec:experiments}
+\paragraph{Benchmarks.}
+RoboCasa365 uses the registry-defined 16 composite-seen and 16
+composite-unseen tasks. Policies initialize from the public human-300
+Diffusion Transformer checkpoint and fine-tune on target demonstrations.
+CALVIN uses the official ABC-D long-horizon protocol. We report closed-loop
+success, not action reconstruction alone.
+
+\paragraph{Controls.}
+All adapter controls retain identical modules and parameter counts:
+\textit{zero} removes node semantics, \textit{shuffle} reverses content-to-order
+assignments, \textit{graph-only} disables future conditioning, and
+\textit{world-only} disables the direct graph residual while retaining
+graph-conditioned future prediction. The exact pretrained DP is the no-adapter
+baseline.
+
+\paragraph{Statistics.}
+Use at least three training seeds and paired rollout seeds. Report task-macro
+success, episode-micro success, Wilson 95\% intervals, paired bootstrap
+confidence intervals for method differences, and per-task results. Model
+selection must not use composite-unseen rollouts.
+
+\begin{table}[t]
+\centering
+\caption{RoboCasa365 closed-loop success (\%). Values must be filled only from
+the versioned evaluator output and manifest.}
+\begin{tabular}{lrr}
+\toprule
+Method & Seen & Unseen\\
+\midrule
+Pretrained DP & -- & --\\
+DP target fine-tune & -- & --\\
+DP + zero adapter & -- & --\\
+DP + shuffled graph & -- & --\\
+DP + graph only & -- & --\\
+\method{} & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{CALVIN ABC-D closed-loop evaluation. Existing cached-latent pilots
+have 0 success and are not evidence for the proposed method.}
+\begin{tabular}{lrr}
+\toprule
+Method & Avg. length & 5-task success\\
+\midrule
+Rollout-competent baseline & -- & --\\
+Baseline + graph & -- & --\\
+Baseline + graph + world model & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Validity and Claim Gate}
+The method is considered supported only if it improves a rollout-competent
+fine-tuned baseline on paired closed-loop trials, beats both zero and shuffled
+controls, and the confidence interval for the primary improvement excludes
+zero. Open-loop L1/MSE, graph-pointer accuracy, or successful backpropagation
+alone cannot establish policy performance. Until these conditions are met,
+the abstract and conclusion must retain the ``results pending'' status.
+
+\section{Limitations}
+The current task graphs are top-down language decompositions with chain edges,
+not fully observed scene graphs. One-step latent prediction may be insufficient
+for long navigation segments. Graph quality can introduce task-dependent label
+noise, and RoboCasa simulation success may not transfer to real robots.
+
+\end{document}

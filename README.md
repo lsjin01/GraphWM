@@ -31,10 +31,14 @@ end-to-end 성능은 아직 동일한 수준으로 입증되지 않았다.
 ## 빠른 확인
 
 ```bash
-cd /data1/miplab/sjLee/graph_world_model
-/data1/miplab/sjLee/envs/graphmem/bin/python -m pytest -q
-PYTHONPATH=src /data1/miplab/sjLee/envs/graphmem/bin/python \
+git clone https://github.com/lsjin01/GraphWM.git graph_world_model
+cd graph_world_model
+export GWM_PYTHON=/path/to/your/python
+"$GWM_PYTHON" -m pytest -q
+PYTHONPATH=src "$GWM_PYTHON" \
   -m graph_world_model.cli validate
 ```
 
+데이터 다운로드부터 GT graph, cache, 학습까지의 전체 재현 순서는
+[Data-to-experiment reproduction](docs/DATA_TO_EXPERIMENT_REPRODUCTION.md)을,
 상세 실행법과 결과 경로는 [usage.md](usage.md)를 따른다.

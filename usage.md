@@ -6,21 +6,21 @@
 
 ## 1. 경로와 환경
 
-현재 검증된 로컬 환경:
+clone 위치와 무관하게 다음 환경변수만 지정한다.
 
 ```bash
-cd /data1/miplab/sjLee/graph_world_model
+cd /path/to/graph_world_model
 export PYTHONPATH="$PWD/src:$PYTHONPATH"
-export GWM_PYTHON=/data1/miplab/sjLee/envs/graphmem/bin/python
+export GWM_PYTHON=/path/to/your/python
+export ROBOCASA_DATA_ROOT=/path/to/robocasa365
+export ROBOCASA_ROOT="$ROBOCASA_DATA_ROOT/code/robocasa"
+export ROBOSUITE_ROOT="$ROBOCASA_DATA_ROOT/code/robosuite"
 ```
 
-RoboCasa365 관련 script는 기본적으로 다음 경로를 사용한다.
-
-```text
-project:   /data1/miplab/sjLee/graph_world_model
-dataset:   /data1/miplab/sjLee/robocasa365
-python:    /data1/miplab/sjLee/envs/graphmem/bin/python
-```
+유지보수되는 shell entry point는 `scripts/lib/paths.sh`에서 이 값을 읽는다.
+전체 데이터 전처리 순서는
+[docs/DATA_TO_EXPERIMENT_REPRODUCTION.md](docs/DATA_TO_EXPERIMENT_REPRODUCTION.md)를
+참고한다.
 
 실제 source of truth는 각 실행 script와 checkpoint에 저장된 Hydra config/args다.
 
@@ -68,7 +68,7 @@ $GWM_PYTHON scripts/graph/replay_robocasa_episode.py \
   --backend none \
   --max-frames 20 \
   --output outputs/cpu_smoke.json \
-  --robocasa-root /data1/miplab/sjLee/robocasa365/code/robocasa
+  --robocasa-root "$ROBOCASA_ROOT"
 ```
 
 ## 5. 대량 rendering
@@ -102,8 +102,7 @@ artifact만 유지한다.
 
 ```bash
 tmux new -s robocasa_all_independent_wm \
-  'cd /data1/miplab/sjLee/graph_world_model && \
-   scripts/train/cache_and_train_all_robocasa_base.sh'
+  "cd '$PWD' && scripts/train/cache_and_train_all_robocasa_base.sh"
 ```
 
 기본 학습 설정:

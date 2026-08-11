@@ -27,7 +27,7 @@ fi
 echo
 echo "[2/3] user-specific absolute paths in executable/configuration files"
 if rg -n "${SEARCH_GLOBS[@]}" '/data1/miplab/sjLee' \
-  src scripts tests configs pyproject.toml 2>/dev/null; then
+  src scripts tests configs pyproject.toml README.md usage.md 2>/dev/null; then
   blocking=1
 else
   echo "none"
